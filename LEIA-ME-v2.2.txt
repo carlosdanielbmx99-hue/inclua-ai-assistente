@@ -1,0 +1,65 @@
+INCLUA AI — VERSÃO 2.2
+
+O que mudou
+- Reformulação estrutural da tela inicial: painel de boas-vindas, ilustração vetorial própria, atalhos em cartões por finalidade e resumo de pontuação.
+- Configurações reorganizadas em áreas de voz, acessibilidade, aparência e privacidade.
+- Seleção de voz em cartões compactos com ação de teste.
+- Lobby de jogos com painel do jogador, faixa de sequência e cartões individuais para cada jogo.
+- Mantidos os cinco jogos, o sistema de pontos e os rankings diário/semanal.
+
+PONTUAÇÃO
+- Acerto normal: 5 pontos.
+- Sequência de 10: 2x (10 pontos por acerto).
+- Sequência de 15: 3x (15 pontos por acerto).
+- Sequência de 30: 5x (25 pontos por acerto).
+- Erro encerra a sequência, mas não subtrai pontos.
+
+SERVIDOR / RANKING / VOZ
+- API Node.js em server.mjs.
+- /health, /leaderboard, /scores, /chat, /token e /speak.
+- render.yaml configura um serviço e disco persistente para o ranking.
+- OPENAI_API_KEY deve ser cadastrada diretamente no painel do provedor de hospedagem. Nunca coloque a chave em www/config.js ou no APK.
+- O ranking só será compartilhado quando a API estiver publicada e www/config.js apontar para a URL HTTPS pública.
+- O ranking é adequado para teste entre amigos, não para competição de alto valor: a pontuação enviada pelo cliente ainda pode ser falsificada.
+
+ANDROID
+- O workflow .github/workflows/android-apk.yml compila um APK debug em GitHub Actions e o disponibiliza como artefato da execução.
+- Este pacote é o código-fonte, não contém APK compilado. Para executar o workflow, o projeto precisa estar em um repositório GitHub.
+- Para uma versão de distribuição assinada, é necessária assinatura Android protegida.
+
+iOS
+- O projeto pode funcionar como web app instalável via Safari depois de hospedado em HTTPS. Um IPA/TestFlight exige compilação em macOS e assinatura Apple.
+
+VOZ
+- As oito vozes listadas são opções documentadas para o endpoint de fala. A chave de API e o servidor são necessários para produzir áudio.
+- A leitura de texto/áudio de amostra pela rota /speak ainda usa gpt-4o-mini-tts, que está depreciado e tem encerramento anunciado para 06/01/2027. A conversa de voz ao vivo já usa Realtime API; a rota de leitura precisa migrar antes dessa data.
+
+TESTES
+- Verifique a sintaxe JavaScript, o servidor local e os endpoints /health e /leaderboard antes de publicar.
+- Testes realizados nesta entrega: sintaxe do servidor e dos scripts JavaScript, JSON de configuração, IDs HTML sem duplicidade, inicialização local do servidor, resposta de /health, entrega do HTML e respostas esperadas de /chat e /token quando a chave está ausente.
+- Não foi possível testar uma resposta real do modelo, uma sessão Realtime com microfone, publicar o servidor, configurar a chave de API ou compilar/testar o APK neste ambiente.
+
+
+ATUALIZAÇÃO 2.2 — CHAT COM IA
+- Adicionada conversa por texto com IA generativa usando a API Responses da OpenAI.
+- Histórico das últimas mensagens mantido apenas em memória durante a sessão; botão para limpar.
+- Entrada de fala para texto quando o navegador oferece SpeechRecognition.
+- Botão para ouvir a última resposta pela rota de voz neural.
+- Interface do chat redesenhada com sugestões rápidas, compositor compacto, mensagens em streaming e painel separado de voz.
+- A rota /chat usa Responses API com store:false e entrega eventos de texto em streaming.
+- A conversa falada usa Realtime API com credencial temporária emitida pelo backend; o navegador não recebe a chave principal.
+- Endpoint /chat no servidor; chave OPENAI_API_KEY permanece apenas no servidor.
+- Modelo padrão configurado como gpt-6.2-astra via OPENAI_CHAT_MODEL. O uso da API pode gerar custos conforme o consumo.
+- A conversa por voz em tempo real também foi ampliada para assuntos gerais.
+- Esta versão conversa e responde a assuntos variados, mas ainda não tem navegação web, leitura de arquivos anexados nem controle de aplicativos do aparelho.
+
+
+CONFIGURAÇÃO DA IA
+- O modelo padrão é gpt-6.2-astra, definido por OPENAI_CHAT_MODEL no servidor.
+- O endpoint /chat usa a API Responses da OpenAI. A chave OPENAI_API_KEY é compartilhada com os recursos de voz e deve ficar somente no servidor.
+- O uso da API é cobrado conforme o consumo e deve ser administrado por um adulto responsável. Não inclua chaves no código do app nem as envie por mensagens.
+- Sem a chave de API e a publicação do servidor, a interface aparece, mas a IA não responde.
+- O teste local confirmou /health e que /chat informa corretamente quando a chave não está configurada; uma resposta real da IA ainda depende da chave válida.
+
+
+ATUALIZAÇÃO 2.2 — Interface do chat redesenhada com tela de boas-vindas, sugestões rápidas, mensagens em streaming, campo de composição compacto e painel de conversa por voz. Backend /chat agora usa streaming da Responses API, store:false e ferramenta web_search para pesquisas atuais, exibindo fontes quando retornadas. Realtime usa endpoint GA /v1/realtime/calls com credencial efêmera.

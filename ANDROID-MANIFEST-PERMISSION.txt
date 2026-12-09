@@ -1,0 +1,8 @@
+INCLUA AI 2.2 — PERMISSÕES ANDROID
+
+O AndroidManifest.xml precisa declarar dentro de <manifest>:
+- android.permission.INTERNET
+- android.permission.RECORD_AUDIO
+- android.permission.MODIFY_AUDIO_SETTINGS
+
+O workflow de compilação inclui essas declarações. A permissão do microfone também precisa ser concedida pelo usuário em tempo de execução. O acesso WebRTC/getUserMedia deve ser testado no APK final e no aparelho real; a declaração no Manifest, isoladamente, não comprova que a gravação e a conversa por voz funcionam.

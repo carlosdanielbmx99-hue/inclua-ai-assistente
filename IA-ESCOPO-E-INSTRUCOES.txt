@@ -1,0 +1,6 @@
+INCLUA AI v1.6
+Protótipo de acessibilidade com módulos e cinco jogos, mantendo o progresso local.
+Assistente: integração preparada para OpenAI Realtime, voz Marin, português brasileiro, captura e resposta por áudio via WebRTC.
+A integração depende de backend HTTPS com chave de API mantida em segredo. Não existe chave incluída nem serviço hospedado nesta entrega.
+A gravação local continua separada da conversa com IA.
+Não é um APK pronto. Gerar o projeto Android e testar permissões de microfone no aparelho real antes de afirmar compatibilidade.

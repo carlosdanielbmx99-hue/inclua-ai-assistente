@@ -1,0 +1,19 @@
+{
+  "name": "inclua-ai",
+  "version": "2.2.0",
+  "private": true,
+  "description": "INCLUA AI — chat com IA generativa, voz em tempo real, jogos e ranking diário/semanal",
+  "scripts": {
+    "build": "echo Web assets are in www/",
+    "cap:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

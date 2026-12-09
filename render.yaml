@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: inclua-ai-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: false
+    disk:
+      name: inclua-ai-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: 8787
+      - key: LEADERBOARD_FILE
+        value: /data/leaderboard.json
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-6.2-astra
+      - key: OPENAI_REALTIME_MODEL
+        value: gpt-realtime-2.1-mini

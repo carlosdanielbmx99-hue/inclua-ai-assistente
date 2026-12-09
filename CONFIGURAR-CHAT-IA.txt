@@ -1,0 +1,18 @@
+INCLUA AI — CHAT COM IA (VERSÃO 2.2)
+
+O chat usa a OpenAI Responses API com respostas em streaming. O servidor mantém a chave OPENAI_API_KEY fora do aplicativo e envia as mensagens para o modelo definido em OPENAI_CHAT_MODEL (padrão: gpt-6.2-astra).
+
+Privacidade: o backend não grava o histórico das mensagens; a chamada usa store:false. O histórico de contexto existe somente na memória da sessão do aplicativo. A OpenAI processa o conteúdo enviado para gerar as respostas, conforme as condições e políticas do serviço.
+
+Configuração do servidor:
+- OPENAI_API_KEY: chave secreta guardada somente nas variáveis do serviço de hospedagem.
+- OPENAI_CHAT_MODEL: opcional; padrão gpt-6.2-astra.
+- OPENAI_REALTIME_MODEL: opcional; padrão gpt-realtime-2.1-mini.
+
+O chat também pode acionar a ferramenta web_search para perguntas que dependem de informações atuais; as fontes identificadas são exibidas na resposta. O uso de busca pode gerar cobrança adicional conforme as regras da API.
+
+A rota POST /chat recebe {messages:[{role,content}]} e devolve Server-Sent Events. A interface atualizada lê os eventos e mostra o texto à medida que a IA responde.
+
+O serviço precisa estar publicado em HTTPS. Se app e API forem servidos no mesmo domínio, deixe www/config.js com INCLUA_API_BASE vazio. Se estiverem em domínios diferentes, configure o endereço HTTPS da API.
+
+A API é cobrada separadamente do ChatGPT. A chave e a conta de faturamento devem ser administradas por um adulto responsável. Nunca cole a chave no chat, no HTML, no JavaScript do app ou em config.js.

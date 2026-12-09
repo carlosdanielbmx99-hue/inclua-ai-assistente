@@ -1,0 +1,11 @@
+INCLUA AI — VOZ EM TEMPO REAL (VERSÃO 2.2)
+
+A conversa por voz usa a OpenAI Realtime API via WebRTC. O app solicita ao backend uma credencial temporária em POST /token. A chave principal OPENAI_API_KEY nunca sai do servidor.
+
+Modelo padrão: gpt-realtime-2.1-mini (pode ser alterado por OPENAI_REALTIME_MODEL). Voz inicial: marin. As opções disponíveis no app incluem marin, cedar, coral, alloy, ash, sage, verse e ballad.
+
+O fluxo é: app pede permissão do microfone -> servidor cria client secret de curta duração -> app inicia WebRTC com /v1/realtime/calls -> áudio é enviado e recebido em tempo real. O botão Encerrar fecha a conexão e desliga as faixas do microfone.
+
+Requisitos: servidor HTTPS, OPENAI_API_KEY configurada, permissão de microfone concedida e navegador/WebView com suporte a WebRTC. Em Android, é necessário testar a permissão no APK final; declarar RECORD_AUDIO no Manifest, sozinho, não garante o prompt de permissão em tempo de execução em todos os WebViews.
+
+A API Realtime pode gerar custos. A conta e a chave devem ser administradas por um adulto responsável. Não compartilhe a chave.

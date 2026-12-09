@@ -1,0 +1,33 @@
+INCLUA AI 2.2 — STATUS HONESTO DA ENTREGA
+
+IMPLEMENTADO NO CÓDIGO
+- Interface de chat redesenhada para celular, com tela inicial, sugestões rápidas, bolhas de conversa, campo de mensagem compacto e botão de nova conversa.
+- Respostas de texto em streaming usando OpenAI Responses API.
+- Ferramenta web_search habilitada para perguntas que precisam de informações atuais; o cliente exibe links de fontes quando as anotações são recebidas.
+- store:false nas respostas da API; o histórico de contexto permanece em memória na sessão do app.
+- Conversa por voz com Realtime API via WebRTC e credencial temporária emitida pelo backend.
+- Chave principal mantida somente no servidor.
+- Configuração de hospedagem Render e workflow de compilação Android mantidos e atualizados.
+
+TESTES EXECUTADOS AQUI
+- node --check no servidor e nos scripts JavaScript.
+- JSON de configuração validado.
+- IDs HTML sem duplicidade.
+- Servidor iniciado localmente; /health e página principal responderam corretamente.
+- /chat e /token retornaram mensagens corretas quando a chave não está configurada.
+
+AINDA NÃO CONCLUÍDO / NÃO FOI POSSÍVEL FAZER SEM ACESSO EXTERNO
+- O servidor não está publicado na internet.
+- Não há OPENAI_API_KEY configurada; portanto, não foi possível testar uma resposta real do modelo nem abrir uma sessão de voz real.
+- O APK ainda não foi compilado; o workflow está preparado, mas depende de um repositório autorizado e da execução do build.
+- A permissão do microfone precisa ser validada no APK final em um aparelho Android real.
+- O endpoint /speak para leitura isolada ainda usa gpt-4o-mini-tts, depreciado com encerramento anunciado em 06/01/2027. A conversa por voz em tempo real usa Realtime API.
+
+PARA PUBLICAR
+1. Um adulto responsável deve administrar a conta de hospedagem e a chave secreta da API.
+2. Publicar este diretório como serviço Node/Docker usando render.yaml e configurar OPENAI_API_KEY no painel secreto do provedor.
+3. Se app e API não estiverem no mesmo domínio, definir INCLUA_API_BASE com a URL HTTPS do servidor antes do build.
+4. Enviar o projeto a um repositório GitHub autorizado e executar o workflow android-apk.yml.
+5. Instalar o APK de teste e validar chat, áudio, microfone e permissões.
+
+O ZIP é o código-fonte do projeto. Não é um APK nem um servidor já publicado.
