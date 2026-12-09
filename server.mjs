@@ -9,7 +9,7 @@ const webRoot = path.join(here, 'www');
 const port = Number(process.env.PORT || 8787);
 
 const apiKey = process.env.GEMINI_API_KEY;
-const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 const enableSearch = process.env.GEMINI_ENABLE_SEARCH !== 'false';
 
 const mime = {
