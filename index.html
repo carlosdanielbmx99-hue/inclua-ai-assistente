@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173B68">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="INCLUA AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="INCLUA AI — Tecnologia que aproxima. Acessibilidade, autonomia e inclusão.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>INCLUA AI</title>
+<style>
+:root{--navy:#173b68;--blue:#2866a5;--sky:#eaf3fc;--pale:#f5f8fc;--ink:#1c2c3d;--muted:#617286;--line:#dce6f0;--white:#fff;--green:#287b65;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 35px #183b6810}
+header{background:var(--navy);color:white;padding:20px 20px 24px;border-radius:0 0 26px 26px}
+.brand{font-size:25px;font-weight:850;letter-spacing:.4px}.tagline{opacity:.92;font-size:13px;margin-top:1px}.topline{display:flex;justify-content:space-between;align-items:center}.pill{border:1px solid #ffffff66;border-radius:30px;padding:6px 10px;font-size:12px}
+main{padding:20px 18px 92px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:27px;line-height:1.2;margin:8px 0 10px;color:var(--navy)}h2{font-size:20px;margin:0 0 8px;color:var(--navy)}h3{font-size:16px;margin:0 0 5px}p{margin:6px 0 14px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:12px 0;box-shadow:0 4px 14px #173b6808}
+.hero{background:linear-gradient(135deg,#eaf3fc,#f8fbff);border:0;padding:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;text-align:left;min-height:142px;color:var(--ink)}
+.tile:active,.btn:active{transform:scale(.99)}.tile .emoji{font-size:27px;display:block;margin-bottom:8px}.tile strong{display:block;color:var(--navy);font-size:15px}.tile small{display:block;color:var(--muted);margin-top:4px;line-height:1.35}
+.btn{border:0;border-radius:14px;background:var(--blue);color:white;padding:12px 16px;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.btn.secondary{background:var(--sky);color:var(--navy)}.btn.outline{background:#fff;color:var(--blue);border:1px solid var(--line)}.btn.full{width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+label{font-weight:700;font-size:14px;display:block;margin:13px 0 6px}input,textarea{width:100%;border:1px solid #cbd8e5;border-radius:13px;padding:12px;background:#fff;color:var(--ink);outline-color:var(--blue)}
+textarea{min-height:110px;resize:vertical}
+.choice{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#fff}
+.choice input{width:19px;height:19px;margin-top:3px;flex:0 0 auto}.choice span{font-weight:700}.choice small{display:block;color:var(--muted);font-weight:400}
+.notice{padding:13px;border-radius:14px;background:#eef6f3;color:#245b4c;font-size:13px;margin:12px 0}
+.back{border:0;background:transparent;color:white;font-weight:700;padding:5px 0;font-size:14px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.bottom button{border:0;background:none;color:var(--muted);font-size:12px;padding:5px 12px}.bottom button b{display:block;font-size:19px;font-weight:500}.bottom button.active{color:var(--blue);font-weight:800}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.num{background:var(--sky);color:var(--blue);font-weight:850;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:0 0 auto}
+.hidden{display:none!important}.muted{font-size:12px;color:var(--muted)}.status{font-size:13px;color:var(--green);font-weight:700;margin-top:8px}
+@media(min-width:600px){main{padding:25px 28px 100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* INCLUA AI 1.7 — interface mais viva e acolhedora */
+:root{--navy:#12345b;--blue:#3478c8;--sky:#eaf4ff;--pale:#f3f7ff;--ink:#203248;--muted:#64758b;--line:#dce7f5;--green:#25856e;--radius:23px}
+body{background:radial-gradient(circle at 8% 4%,#d9ebff 0,transparent 27%),linear-gradient(160deg,#f3f7ff,#f8fbff 55%,#edf6ff)}
+.app{background:transparent;box-shadow:none;max-width:820px}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#102f55 0%,#1f5e9f 58%,#3989d4 100%);padding:25px 22px 30px;border-radius:0 0 34px 34px;box-shadow:0 12px 28px #153d6828}
+header:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff24;border-radius:50%;right:-60px;top:-110px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 48px #ffffff08;pointer-events:none}
+.brand{font-size:27px;letter-spacing:.8px}.tagline{font-size:13px;letter-spacing:.2px}
+main{padding:22px 17px 110px}
+h1{font-size:29px;letter-spacing:-.6px}h2{letter-spacing:-.25px}
+.card{border:1px solid #e1eaf5;border-radius:23px;padding:19px;margin:14px 0;box-shadow:0 8px 24px #244c7410;transition:transform .2s,box-shadow .2s}
+.hero{background:linear-gradient(140deg,#e6f2ff,#f8fbff 70%,#eef8ff);border:1px solid #d7e9fc;box-shadow:inset 0 1px #fff,0 10px 25px #2a65a012}
+.tile{position:relative;overflow:hidden;border:1px solid #dce8f5;border-radius:21px;background:linear-gradient(155deg,#fff,#f8fbff);box-shadow:0 5px 16px #244c740d;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tile:active{transform:translateY(2px) scale(.985)}.tile:hover{border-color:#9fc6ed;box-shadow:0 9px 20px #244c7418}
+.tile .emoji{display:grid;place-items:center;width:49px;height:49px;border-radius:16px;background:linear-gradient(145deg,#e5f2ff,#f2f8ff);font-size:27px;margin-bottom:12px}
+.btn{border-radius:16px;background:linear-gradient(120deg,#286bb5,#438fe0);box-shadow:0 5px 13px #2b6cb52b;transition:transform .18s,filter .18s}
+.btn:active{transform:translateY(1px)}.btn.secondary{background:#e7f2ff;box-shadow:none}.btn.outline{background:#fff;box-shadow:none;border:1px solid #cbdff3}
+.bottom{width:min(820px,100%);border:1px solid #e3edf8;border-radius:23px 23px 0 0;box-shadow:0 -8px 25px #173b6810;padding-top:11px}
+.bottom button{border-radius:13px;min-width:75px}.bottom button.active{background:#edf5ff}
+input,textarea{border-radius:15px;border-color:#d5e2f0}input:focus,textarea:focus{border-color:#6ca7e2;box-shadow:0 0 0 3px #6ca7e21c}
+.notice{border-radius:17px;padding:15px;background:linear-gradient(120deg,#eef7ff,#f4f9ff);color:#34546f;border:1px solid #dfedfa}
+.voice-option{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:17px;margin:9px 0;background:#fff;cursor:pointer}
+.voice-option:has(input:checked){border:2px solid #438fe0;background:#eff7ff;padding:12px;box-shadow:0 5px 15px #3478c81a}
+.voice-option input{width:19px;height:19px;accent-color:#3478c8;flex:0 0 auto}.voice-option strong{display:block;color:var(--navy)}.voice-option small{display:block;color:var(--muted);font-weight:400}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.setting-chip{border:1px solid #dce8f5;background:#f8fbff;border-radius:16px;padding:13px}
+.setting-chip b{display:block;color:var(--navy);font-size:14px}.setting-chip small{color:var(--muted)}
+@media(min-width:600px){main{padding:26px 25px 110px}.grid{gap:14px}.card{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+body.reduce-motion *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+body.large-text{font-size:18px}body.large-text p,body.large-text label,body.large-text .tile small{font-size:1.08em}body.high-contrast{--ink:#071a2e;--muted:#34475d;--line:#879bb0}body.high-contrast p{color:#34475d}body.high-contrast .card,body.high-contrast .tile{border:2px solid #526b85}
+
+.score-panel{margin:14px 0;background:linear-gradient(135deg,#edf7ff,#f2edff);border:1px solid #d8e8fa}.score-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;font-weight:700}.score-line strong{font-size:1.35rem;color:#2257a5}.game-score{justify-content:center;background:#f5f8ff;border-radius:16px;padding:10px 14px;margin:10px 0}.leaderboard{margin-top:12px;padding:12px;border-radius:14px;background:#fff}.leader-row{display:flex;justify-content:space-between;gap:10px;padding:9px;border-bottom:1px solid #e8edf5}.leader-row:last-child{border:0}.tile{transition:transform .16s ease,box-shadow .16s ease}.tile:active{transform:scale(.97)}.tile.correct-pulse{outline:3px solid #35a879;box-shadow:0 0 0 5px #35a87922}.game-feedback-good{color:#16784f;font-weight:700}.game-feedback-help{color:#805c18}
+
+/* INCLUA AI 1.9 — experiência de jogo mais expressiva */
+.home-hero{position:relative;overflow:hidden;min-height:220px;background:linear-gradient(125deg,#12345b 0%,#286bb5 56%,#55a5db 100%);border:0;color:#fff;box-shadow:0 16px 32px #174d7d30}.home-hero h1,.home-hero p,.home-hero .eyebrow{color:#fff;position:relative;z-index:1}.home-hero p{max-width:88%;opacity:.92}.home-hero .eyebrow{opacity:.8}.home-hero .btn{position:relative;z-index:1;background:#fff;color:#174b7d;box-shadow:none}.home-orbit{position:absolute;right:13px;bottom:-37px;width:155px;height:155px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-size:60px;color:#ffffff9c;box-shadow:0 0 0 17px #ffffff12,0 0 0 36px #ffffff0b;animation:floatGlow 5s ease-in-out infinite;pointer-events:none}@keyframes floatGlow{50%{transform:translateY(-8px) rotate(12deg)}}
+.home-tile{min-height:155px}.home-tile:nth-child(6n+1) .emoji{background:linear-gradient(145deg,#ffefd9,#fff8ed)}.home-tile:nth-child(6n+2) .emoji{background:linear-gradient(145deg,#e2f2ff,#f1f8ff)}.home-tile:nth-child(6n+3) .emoji{background:linear-gradient(145deg,#f0e8ff,#faf6ff)}.home-tile:nth-child(6n+4) .emoji{background:linear-gradient(145deg,#e3f7ec,#f5fff8)}.home-tile:nth-child(6n+5) .emoji{background:linear-gradient(145deg,#fff0f2,#fff8f8)}.home-tile:nth-child(6n) .emoji{background:linear-gradient(145deg,#fff5d9,#fffdf3)}
+.game-arena{background:linear-gradient(135deg,#fff4df 0%,#fff 48%,#eaf5ff 100%);border:1px solid #f0dfc5;border-radius:28px;padding:18px;box-shadow:0 14px 35px #7b5b2815}
+.game-topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.game-stat{background:#fff;border:1px solid #e8edf5;border-radius:17px;padding:9px 13px;min-width:95px;box-shadow:0 5px 14px #294d7010}
+.game-stat span{display:block;color:#65758a;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.5px}.game-stat strong{display:block;color:#193e69;font-size:22px}
+.game-meter{height:9px;background:#e6edf5;border-radius:20px;overflow:hidden;margin:10px 0 15px}.game-meter>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#32a889,#58b9e8);border-radius:20px;transition:width .3s}
+.game-prompt{font-size:clamp(21px,5vw,27px);line-height:1.25;text-align:center;color:#183d68;margin:14px 0 12px}.game-visual{min-height:74px;display:grid;place-items:center;font-size:50px;margin:8px auto 14px;filter:drop-shadow(0 5px 7px #284d7020)}
+#gameChoices{gap:12px}.game-choice{min-height:78px;text-align:center;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;padding:13px;background:linear-gradient(145deg,#fff,#f3f8ff);border:2px solid #e1eaf5}.game-choice .choice-mark{font-size:22px;margin-right:8px}.game-choice.correct-pulse{background:#e8fbf2;border-color:#43ad82;animation:pop .28s ease}.game-choice.wrong-soft{background:#fff8ed;border-color:#e9c98d}
+@keyframes pop{50%{transform:scale(1.035)}}
+.game-feedback-box{min-height:54px;border-radius:17px;padding:12px 14px;background:#fff;border:1px dashed #d8e5f2;text-align:center;font-weight:700;color:#425b74;margin-top:14px}
+.game-feedback-good{background:#eaf9f1;border:1px solid #cceedd;color:#176b4d;padding:12px;border-radius:16px}.game-feedback-help{background:#fff7e8;border:1px solid #f3e2bf;color:#79541a;padding:12px;border-radius:16px}
+.game-hub-card{min-height:180px;background:linear-gradient(150deg,#fff,#f1f7ff);border:1px solid #dce9f7}.game-hub-card:nth-child(3n+2){background:linear-gradient(150deg,#fff,#fff3e8)}.game-hub-card:nth-child(3n){background:linear-gradient(150deg,#fff,#f0fbf5)}
+.game-hub-card .emoji{width:60px;height:60px;font-size:32px;background:linear-gradient(145deg,#fff,#e9f2ff);box-shadow:0 5px 13px #345d8118}
+.rank-tabs{display:flex;gap:8px;margin:12px 0}.rank-tab{flex:1;border:1px solid #d9e5f2;border-radius:14px;padding:11px;background:#fff;color:#31516f;font-weight:800}.rank-tab.active{background:linear-gradient(120deg,#215e9c,#438fe0);color:#fff;border-color:transparent;box-shadow:0 5px 13px #2b6cb52b}
+.rank-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;padding:11px 8px;border-bottom:1px solid #edf1f6}.rank-position{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eef4fb;font-weight:900;color:#31577c}.rank-row:nth-child(2) .rank-position{background:#fff0c9;color:#8b6413}.rank-row:nth-child(3) .rank-position{background:#e9edf2;color:#536476}.rank-name{font-weight:750;color:#263f59;overflow-wrap:anywhere}.rank-points{font-weight:900;color:#1c639d;font-variant-numeric:tabular-nums}
+@media(max-width:430px){.game-arena{padding:13px}.game-stat{min-width:83px;padding:8px 10px}.game-stat strong{font-size:19px}.game-choice{min-height:72px;padding:10px;font-size:14px}}
+
+/* INCLUA AI 2.0 — redesenho estrutural da experiência */
+:root{--ink:#20324b;--muted:#66758b;--line:#e4e9f2;--navy:#173c67;--blue:#3479c7}
+body{background:#f4f6fb;background-image:radial-gradient(ellipse at 5% 0%,#e5e9ff 0,transparent 34%),radial-gradient(ellipse at 100% 25%,#e1f7f2 0,transparent 28%)}
+.app{max-width:900px}
+header{background:linear-gradient(115deg,#17385f,#285f91 60%,#347cb0);border-radius:0 0 30px 30px;padding:17px 22px 19px;box-shadow:0 8px 24px #183c6424}
+.brand{font-size:23px;letter-spacing:1.3px}.tagline{font-size:12px}.pill{font-size:10px;letter-spacing:.3px}
+main{padding:19px 17px 112px}
+.dashboard-top{display:flex;justify-content:space-between;align-items:center;margin:3px 3px 16px}.dashboard-greeting{font-size:30px;font-weight:900;letter-spacing:-1px;color:#193b62;line-height:1.15;margin-top:5px}.dashboard-top p{margin:5px 0 0;font-size:13px}.profile-orb{width:44px;height:44px;border:1px solid #dce6f3;background:#fff;border-radius:16px;font-size:21px;color:#315f8a;box-shadow:0 5px 14px #1b477018}
+.home-hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;min-height:248px;padding:24px 20px;border:0;border-radius:29px;background:linear-gradient(120deg,#173a65 0%,#286ca8 62%,#48a1b4 100%);color:#fff;box-shadow:0 17px 34px #1e54852c}
+.home-hero h1{color:#fff;font-size:26px;line-height:1.13;letter-spacing:-.7px;margin:9px 0}.home-hero p{color:#e8f4ff;font-size:13px;max-width:370px;line-height:1.5}.hero-kicker{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#c6e9ff}.hero-copy{position:relative;z-index:1}.hero-cta{background:#fff;color:#1c5487;box-shadow:none;border-radius:13px;margin-top:7px;padding:11px 15px}.hero-art{width:100%;max-width:240px;justify-self:end}.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 9px 18px #0d315c44)}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 25px}.mini-stat{display:flex;align-items:center;gap:9px;text-align:left;padding:12px 8px;border:1px solid #e4eaf2;border-radius:17px;background:#fff;box-shadow:0 5px 15px #1b47700b;min-width:0}.mini-stat strong,.mini-stat small{display:block}.mini-stat strong{font-size:14px;color:#1b3c62}.mini-stat small{font-size:10px;color:#738198;line-height:1.25}.stat-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:12px;font-size:17px;flex:0 0 auto}.stat-purple{background:#f0eaff}.stat-orange{background:#fff0df}.stat-green{background:#e2f7ef}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin:7px 3px 12px}.section-heading h2{font-size:20px;margin:4px 0 0;color:#1c3d63}.section-spark{font-size:26px;color:#e5a83d}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:196px;padding:16px;border:1px solid transparent;border-radius:23px;text-align:left;color:#20324b;box-shadow:0 8px 20px #1d42640d;transition:transform .2s,box-shadow .2s}.feature-card:active{transform:scale(.975)}.feature-art{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;font-size:26px;margin-bottom:13px;background:#ffffffa8}.feature-tag{font-size:9px;font-weight:900;letter-spacing:1.2px;opacity:.72}.feature-card strong{font-size:15px;line-height:1.2;margin:5px 0}.feature-card small{font-size:11px;line-height:1.4;color:#53657b;max-width:95%}.feature-arrow{font-size:11px;font-weight:900;margin-top:auto;padding-top:13px}.feature-games{background:linear-gradient(145deg,#e8e4ff,#f4efff);border-color:#e2dcff}.feature-calm{background:linear-gradient(145deg,#def7f1,#f0fbf8);border-color:#d8f0e9}.feature-voice{background:linear-gradient(145deg,#fff0d9,#fff8ec);border-color:#f6e9d1}.feature-talk{background:linear-gradient(145deg,#e0f0ff,#f1f8ff);border-color:#dcecff}.feature-steps{background:linear-gradient(145deg,#ffe7eb,#fff4f5);border-color:#f8dfe5}.feature-ai{background:linear-gradient(145deg,#e7f1ff,#f2f7ff);border-color:#dce9fa}.home-footer-card{display:flex;align-items:center;gap:12px;padding:15px;margin:18px 0 12px;background:#173c67;border-radius:20px;color:#fff}.home-footer-card>span{font-size:25px}.home-footer-card strong,.home-footer-card small{display:block}.home-footer-card strong{font-size:13px}.home-footer-card small{font-size:10px;color:#d7e9fa}.home-footer-card button{margin-left:auto;border:0;border-radius:50%;width:34px;height:34px;background:#ffffff24;color:#fff;font-size:19px}.home-needs{border-radius:19px}.text-action{border:0;background:none;color:#286db0;font-weight:800;padding:4px 0}
+.settings-cover{position:relative;overflow:hidden;padding:23px 21px;border-radius:26px;background:linear-gradient(120deg,#193b64,#347ab3);color:#fff;margin-bottom:13px}.settings-cover .eyebrow{color:#c9e9ff}.settings-cover h1{color:#fff;font-size:28px;margin:6px 0}.settings-cover p{color:#e2effb;font-size:13px;margin:0}.settings-cover-art{position:absolute;right:18px;top:12px;font-size:64px;opacity:.22;transform:rotate(-12deg)}.settings-cover-art span{position:absolute;font-size:22px;right:-4px;top:0;color:#ffe08a}
+.settings-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 17px}.settings-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:14px;background:#fff;border:1px solid #e6ebf3;text-decoration:none;color:#36516f;font-size:17px}.settings-nav a span{font-size:10px;font-weight:800}.settings-card{border-radius:22px;padding:17px;margin:13px 0;box-shadow:0 7px 20px #1e45680b}.settings-card-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}.settings-card-head h2{margin:1px 0;font-size:19px}.settings-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;font-size:22px;font-weight:900}.voice-icon{background:#e8efff;color:#536fc0}.access-icon{background:#e1f7ee;color:#288b70}.visual-icon{background:#fff1dc;color:#b87a28}.privacy-icon{background:#f1eaff;color:#805bc0}.voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.voice-option{display:flex;align-items:center;gap:8px;margin:0;padding:10px;border:1px solid #e4eaf2;border-radius:15px;background:#fff;min-width:0}.voice-option:has(input:checked){border:2px solid #4789ca;background:#f0f7ff;padding:9px}.voice-option input{width:16px;height:16px;margin:0;flex:0 0 auto}.voice-option>span:last-child{min-width:0}.voice-avatar{width:31px;height:31px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#dcecff,#eee8ff);color:#315f94;font-weight:900;flex:0 0 auto}.voice-option strong{font-size:12px}.voice-option small{font-size:9px;line-height:1.2}.voice-test-panel{margin-top:13px;padding:13px;border-radius:16px;background:#f5f8fc}.voice-test-panel strong,.voice-test-panel small{display:block}.voice-test-panel strong{font-size:13px}.voice-test-panel small{font-size:10px;color:#6a7a90;margin-top:3px}.voice-test-panel .actions{margin-top:9px}.voice-test-panel .btn{font-size:11px;padding:9px 11px}
+.setting-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;margin:0;border-bottom:1px solid #edf0f5}.setting-toggle:last-of-type{border:0}.setting-toggle strong,.setting-toggle small{display:block}.setting-toggle strong{font-size:13px}.setting-toggle small{font-size:10px;color:#718097;font-weight:400}.setting-toggle input{position:absolute;opacity:0;width:1px;height:1px}.setting-toggle i{width:44px;height:25px;border-radius:20px;background:#d8e0eb;position:relative;flex:0 0 auto;transition:background .2s}.setting-toggle i:after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:transform .2s}.setting-toggle input:checked+i{background:#347dc0}.setting-toggle input:checked+i:after{transform:translateX(19px)}.setting-toggle:focus-within i{outline:3px solid #8fc5f5}.theme-preview{display:flex;align-items:center;justify-content:space-between;margin-top:15px;padding:13px;border-radius:15px;background:linear-gradient(120deg,#173d68,#327db1);color:#fff;font-size:11px}.theme-preview b{font-size:12px;letter-spacing:1px}.theme-preview small{color:#d4e9fa}.preview-dots{display:flex;gap:4px}.preview-dots i{width:9px;height:9px;border-radius:50%;background:#f8ce73}.preview-dots i:nth-child(2){background:#8fe0c2}.preview-dots i:nth-child(3){background:#c8b9ff}.about-app{display:flex;align-items:center;gap:11px;padding:14px;color:#526982}.about-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#eaf3ff;color:#3279b9;font-size:28px}.about-app strong,.about-app small{display:block}.about-app strong{font-size:13px;color:#24466c}.about-app small{font-size:10px}.about-app>span{margin-left:auto;color:#e28b9b}
+.game-lobby-head{display:flex;align-items:center;justify-content:space-between;padding:5px 4px 12px}.game-lobby-head h1{font-size:29px;margin:4px 0}.game-lobby-head p{font-size:12px;max-width:300px}.game-lobby-art{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;font-size:40px;background:linear-gradient(145deg,#fff0cc,#ffe2a3);box-shadow:0 9px 18px #d49c3d24;transform:rotate(5deg)}.game-streak-banner{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:21px;background:linear-gradient(110deg,#623b9b,#8d63c8);color:#fff;margin:7px 0 13px;box-shadow:0 10px 22px #6943a52b}.game-streak-banner span,.game-streak-banner strong,.game-streak-banner small{display:block}.game-streak-banner span{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#e8dfff}.game-streak-banner strong{font-size:17px;margin:3px 0}.game-streak-banner small{font-size:10px;color:#eee5ff}.streak-orbit{width:57px;height:57px;border:2px dashed #ffffff9c;border-radius:50%;display:grid;place-items:center;font-weight:950;font-size:20px;background:#ffffff18}.score-panel{background:#fff;border:1px solid #e4eaf2;border-radius:23px}.player-card-head{display:flex;justify-content:space-between;align-items:center}.player-card-head h2{font-size:17px}.player-medal{font-size:28px}.player-score-big{display:flex;align-items:center;gap:10px;margin:13px 0 4px;padding:12px 14px;border-radius:17px;background:linear-gradient(110deg,#fff6df,#fffaf0)}.player-score-big>span{font-size:27px}.player-score-big strong,.player-score-big small{display:block}.player-score-big strong{font-size:25px;color:#9b6a1d;line-height:1.05}.player-score-big small{font-size:10px;color:#8d7b5b}.game-select-heading{margin-top:22px}.game-hub-grid{gap:12px}.game-hub-card{min-height:184px;padding:15px;border-radius:22px}.game-hub-card:nth-child(1){background:linear-gradient(150deg,#eee8ff,#faf8ff);border-color:#e3dafa}.game-hub-card:nth-child(2){background:linear-gradient(150deg,#e1f7f0,#f7fffb);border-color:#d9f0e6}.game-hub-card:nth-child(3){background:linear-gradient(150deg,#fff0d9,#fffaf1);border-color:#f4e6cc}.game-hub-card:nth-child(4){background:linear-gradient(150deg,#e2f1ff,#f7fbff);border-color:#dcecff}.game-hub-card:nth-child(5){background:linear-gradient(150deg,#ffe9ef,#fff8fa);border-color:#f5dfe7}.game-hub-card .emoji{width:55px;height:55px;font-size:30px;border-radius:18px;background:#ffffffb8}.game-hub-card strong{font-size:15px}.game-hub-card small{font-size:10px}.game-hub-card .status{font-size:10px;margin-top:8px;color:#2d719e}
+.gamePlay,.game-arena{border-radius:24px}.game-arena{background:linear-gradient(160deg,#f3f7ff,#fff 70%);border:1px solid #e3ebf7;padding:18px}.game-prompt{font-size:21px;line-height:1.25;margin:14px 0;color:#1e4168}.game-choice{min-height:84px;display:flex;align-items:center;gap:10px;padding:14px;border-radius:17px;background:#fff;border:1px solid #e1e8f2;font-weight:750;box-shadow:0 5px 12px #244c7408}.game-choice .choice-mark{width:28px;height:28px;display:grid;place-items:center;flex:0 0 auto;border-radius:9px;background:#edf4ff;color:#346b9d;font-size:12px;font-weight:900}.game-choice.correct-pulse{border:2px solid #39a77b;background:#effbf5}.game-feedback-box{border-radius:15px;padding:13px;background:#eef5ff;color:#365675;font-size:13px;margin-top:13px}.game-stat{border-radius:13px;background:#f5f7fc;padding:9px 12px}.game-stat strong{font-size:19px}.game-meter{height:9px;border-radius:10px;background:#e9eef6;overflow:hidden;margin:12px 0}.game-meter span{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#4c8fe0,#52c3ad);transition:width .35s}
+.bottom{width:min(900px,100%);border-radius:22px 22px 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -7px 24px #193e6512}.bottom button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:60px;font-size:10px;padding:5px 12px}.bottom button b{font-size:20px;line-height:1.1}.bottom button.active{background:#edf5ff;color:#2e70ac}
+@media(max-width:430px){.home-hero{grid-template-columns:1.3fr .7fr;min-height:220px;padding:19px 15px}.home-hero h1{font-size:22px}.home-hero p{font-size:11px}.hero-art{max-width:150px;margin-right:-9px}.dashboard-stats{gap:6px}.mini-stat{padding:9px 6px;gap:6px}.stat-icon{width:29px;height:29px;font-size:14px}.mini-stat strong{font-size:12px}.mini-stat small{font-size:9px}.feature-grid{gap:9px}.feature-card{min-height:188px;padding:13px}.feature-card strong{font-size:13px}.feature-card small{font-size:10px}.settings-nav a{font-size:15px}.settings-nav a span{font-size:9px}.voice-grid{gap:6px}.voice-option{padding:8px;gap:6px}.voice-option:has(input:checked){padding:7px}.voice-avatar{width:26px;height:26px;font-size:11px}.voice-option strong{font-size:11px}.voice-option small{font-size:8px}.game-lobby-head h1{font-size:25px}.game-hub-card{min-height:175px;padding:12px}.game-hub-card .emoji{width:47px;height:47px;font-size:25px}}
+@media(prefers-reduced-motion:no-preference){.feature-card:hover,.game-hub-card:hover{transform:translateY(-3px);box-shadow:0 12px 22px #1d42641a}.home-hero .hero-art{animation:floaty 6s ease-in-out infinite}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}}
+
+
+/* INCLUA AI 2.1 — chat inteligente acessível */
+.ai-chat{background:#fff;border:1px solid #dce8f5;border-radius:22px;overflow:hidden;margin:14px 0;box-shadow:0 10px 28px #244c7410}
+.ai-chat-head{padding:16px;background:linear-gradient(120deg,#eaf4ff,#f5f0ff);display:flex;align-items:center;gap:12px}
+.ai-avatar{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#3478c8,#8b72d6);display:grid;place-items:center;color:#fff;font-size:23px;flex:0 0 auto}
+.ai-chat-head strong{display:block;color:#173b68}.ai-chat-head small{color:#617286}
+.ai-messages{height:330px;overflow:auto;padding:14px;background:#fbfdff;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.ai-message{max-width:88%;padding:12px 14px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.ai-message.user{align-self:flex-end;background:#286bb5;color:#fff;border-bottom-right-radius:5px}
+.ai-message.assistant{align-self:flex-start;background:#edf4fc;color:#203248;border-bottom-left-radius:5px}
+.ai-message.pending{opacity:.7;font-style:italic}.ai-chat-compose{padding:12px;border-top:1px solid #e3edf8;background:#fff}
+.ai-chat-compose textarea{min-height:64px;max-height:140px;resize:vertical}.ai-chat-actions{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}.ai-chat-actions .btn{flex:1}
+.ai-tools{display:flex;gap:8px;flex-wrap:wrap}.ai-tools button{font-size:12px}
+.ai-status{font-size:12px;color:#617286;margin:8px 2px 0;min-height:18px}
+@media(max-width:420px){.ai-messages{height:300px}.ai-message{max-width:94%}}
+
+/* INCLUA AI 2.2 — experiência de conversa inspirada em interfaces modernas de IA */
+.ai-screen{max-width:820px;margin:0 auto;padding-bottom:18px}
+.ai-screen-top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 16px;border-bottom:1px solid #e8edf4}
+.ai-screen-brand{display:flex;align-items:center;gap:11px}.ai-screen-brand strong,.ai-screen-brand small{display:block}.ai-screen-brand strong{font-size:16px;color:#183b63}.ai-screen-brand small{font-size:11px;color:#718096;margin-top:3px}.ai-online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ab77a;margin-right:5px}
+.ai-new-chat{width:38px;height:38px;border:1px solid #e2eaf3;background:#fff;border-radius:13px;color:#2e6da9;font-size:24px;line-height:1}
+.ai-chat-intro{text-align:center;padding:28px 8px 20px}.ai-intro-orb{width:58px;height:58px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;color:#fff;font-size:28px;background:linear-gradient(145deg,#2876bd,#8b78d9);box-shadow:0 9px 24px #457bc52b}.ai-chat-intro h1{font-size:28px;letter-spacing:-.8px;color:#1c3450;margin:7px 0}.ai-chat-intro>p{max-width:440px;margin:0 auto;color:#6d7c8e;font-size:13px;line-height:1.55}
+.ai-prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:570px;margin:20px auto 0;text-align:left}.ai-prompt{display:grid;grid-template-columns:32px 1fr;column-gap:9px;align-items:center;padding:12px;border:1px solid #e4ebf3;border-radius:15px;background:#fff;color:#29415b;text-align:left;min-height:67px}.ai-prompt>span{grid-row:span 2;width:32px;height:32px;display:grid;place-items:center;background:#f0f5fb;border-radius:11px;font-size:17px}.ai-prompt strong{font-size:12px}.ai-prompt small{font-size:10px;color:#78889a;line-height:1.3}.ai-prompt:active{background:#f5f9ff}
+.ai-chat-workspace{background:#fff;border:1px solid #e4ebf3;border-radius:21px;overflow:hidden;box-shadow:0 10px 30px #1e42600a}.ai-messages{height:clamp(260px,42vh,460px);overflow:auto;padding:18px 14px;background:#fff;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}.ai-row{display:flex;align-items:flex-start;gap:9px;max-width:100%}.ai-row.user{justify-content:flex-end}.ai-row-avatar{width:29px;height:29px;flex:0 0 29px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#3478c8,#8b72d6);color:white;font-size:15px}.ai-row.user .ai-row-avatar{display:none}.ai-message{max-width:min(88%,620px);padding:11px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65}.ai-message.user{background:#edf4fc;color:#203c5a;border:1px solid #e4edf8;border-bottom-right-radius:5px}.ai-message.assistant{background:#fff;color:#28394c;padding:4px 2px;border:0;border-bottom-left-radius:5px}.ai-message.pending{color:#748398;font-style:italic}.ai-sources{display:flex;flex-direction:column;gap:5px;margin-top:12px;padding-top:9px;border-top:1px solid #e9eef4}.ai-sources small{font-size:10px;color:#8492a2;font-weight:800}.ai-sources a{font-size:11px;color:#3476b2;text-decoration:underline;overflow-wrap:anywhere}.ai-message.error{color:#a23e42;background:#fff4f3;border:1px solid #f6ddda;padding:10px 13px}
+.ai-chat-compose{padding:12px 13px 10px;border-top:1px solid #edf1f6;background:#fff}.ai-composer-shell{display:flex;align-items:flex-end;gap:8px;padding:9px 9px 9px 14px;border:1px solid #dce5ef;border-radius:19px;background:#fbfcfe;box-shadow:0 2px 7px #203e5b08}.ai-composer-shell:focus-within{border-color:#8eb5df;box-shadow:0 0 0 3px #4d8fd41a}.ai-composer-shell textarea{flex:1;min-width:0;min-height:34px;max-height:130px;resize:none;border:0!important;outline:none!important;background:transparent!important;box-shadow:none!important;padding:7px 0!important;margin:0!important;font-size:14px;line-height:1.45;color:#24384e}.ai-composer-tools{display:flex;align-items:center;gap:6px}.ai-icon-btn,.ai-send-btn{width:36px;height:36px;border:0;border-radius:12px;display:grid;place-items:center}.ai-icon-btn{background:#edf3fa;color:#3c648c}.ai-send-btn{background:#286eb5;color:white;font-size:21px;font-weight:700}.ai-send-btn:disabled{opacity:.45}.ai-compose-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 3px 0;color:#8491a1;font-size:10px}.ai-read-btn{border:0;background:transparent;color:#4676a5;font-size:10px;font-weight:700;white-space:nowrap}
+.ai-voice-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;margin-top:13px;border:1px solid #e4ebf3;border-radius:17px;background:linear-gradient(110deg,#f2f7ff,#f8f5ff)}.ai-voice-launch strong,.ai-voice-launch small{display:block}.ai-voice-launch strong{font-size:13px;color:#294360}.ai-voice-launch small{font-size:10px;color:#738399;margin-top:3px}.ai-voice-launch .btn{white-space:nowrap;padding:10px 13px;font-size:11px}.ai-voice-panel{margin-top:12px;padding:17px;border:1px solid #dfe8f3;border-radius:20px;background:#fbfdff;text-align:center}.ai-voice-panel-head{display:flex;align-items:center;gap:10px;text-align:left}.ai-voice-panel-head strong,.ai-voice-panel-head small{display:block}.ai-voice-panel-head strong{font-size:14px;color:#203b5b}.ai-voice-panel-head small{font-size:10px;color:#718096;margin-top:3px}.ai-voice-pulse{height:65px;display:flex;align-items:center;justify-content:center;gap:5px}.ai-voice-pulse span{width:5px;height:18px;border-radius:5px;background:#669bd0;opacity:.65}.ai-voice-pulse span:nth-child(2),.ai-voice-pulse span:nth-child(4){height:29px}.ai-voice-pulse span:nth-child(3){height:42px}.ai-voice-panel p{font-size:12px;color:#5f7185}.ai-voice-transcript{text-align:left;background:#f1f5fa;border-radius:13px;padding:12px;margin:10px 0}.ai-voice-transcript small{font-size:9px;letter-spacing:1px;color:#71839a;font-weight:800}.ai-voice-transcript p{margin:5px 0 12px;color:#31465d;font-size:12px}.ai-voice-transcript p:last-child{margin-bottom:0}.ai-disclaimer{text-align:center;font-size:10px;line-height:1.5;color:#8995a4;margin:12px 15px}
+@media(max-width:480px){.ai-chat-intro{padding-top:22px}.ai-chat-intro h1{font-size:25px}.ai-prompt-grid{gap:7px}.ai-prompt{padding:10px;grid-template-columns:28px 1fr;column-gap:7px}.ai-prompt>span{width:28px;height:28px}.ai-messages{height:clamp(240px,39vh,390px);padding:14px 11px}.ai-message{font-size:13px;max-width:92%}.ai-compose-foot{align-items:flex-start}.ai-voice-launch{align-items:flex-start;flex-direction:column}.ai-voice-launch .btn{width:100%}}
+@media(prefers-reduced-motion:no-preference){.ai-voice-pulse span{animation:aiwave 1.05s ease-in-out infinite alternate}.ai-voice-pulse span:nth-child(2){animation-delay:.12s}.ai-voice-pulse span:nth-child(3){animation-delay:.24s}.ai-voice-pulse span:nth-child(4){animation-delay:.36s}.ai-voice-pulse span:nth-child(5){animation-delay:.48s}@keyframes aiwave{from{transform:scaleY(.55);opacity:.45}to{transform:scaleY(1.2);opacity:1}}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="topline"><div><div class="brand">INCLUA AI</div><div class="tagline">Tecnologia que aproxima.</div></div><div class="pill">Acessibilidade • Autonomia • Inclusão</div></div>
+ <div id="headerBack" class="hidden"><button class="back" onclick="goHome()">← Voltar ao início</button></div>
+</header>
+<main>
+<section id="welcome">
+ <div class="hero card">
+  <div class="eyebrow">Bem-vindo(a)</div><h1>Um aplicativo, diferentes formas de participar.</h1>
+  <p>Escolha os recursos que fazem sentido para você. É possível marcar mais de uma opção e mudar isso depois.</p>
+  <button class="btn full" onclick="show('setup')">Personalizar acessibilidade →</button>
+ </div>
+ <div class="card"><h2>Feito para apoiar a autonomia</h2><p>Ferramentas simples de comunicação, leitura, organização e acolhimento — respeitando o jeito e o ritmo de cada pessoa.</p></div>
+</section>
+
+<section id="setup" class="hidden">
+ <div class="eyebrow">Personalização</div><h1>Como podemos ajudar?</h1><p>Marque uma ou mais opções. Você poderá alterar suas escolhas nas configurações.</p>
+ <label class="choice"><input type="checkbox" value="autismo" class="need"><span>🧩 Autismo<small>Apoio em momentos de sobrecarga, comunicação e previsibilidade.</small></span></label>
+ <label class="choice"><input type="checkbox" value="visual" class="need"><span>👁️ Deficiência visual<small>Leitura de textos em voz alta e apoio por áudio.</small></span></label>
+ <label class="choice"><input type="checkbox" value="auditiva" class="need"><span>👂 Deficiência auditiva<small>Transcrição de fala, quando o navegador oferecer suporte, e comunicação por texto.</small></span></label>
+ <label class="choice"><input type="checkbox" value="intelectual" class="need"><span>🧠 Deficiência intelectual<small>Instruções simples, organização e tarefas divididas em etapas.</small></span></label>
+ <div class="actions"><button class="btn full" onclick="saveNeeds()">Salvar e continuar</button></div>
+ <p class="muted">A seleção personaliza os atalhos da tela inicial; nenhum diagnóstico é solicitado.</p>
+</section>
+
+<section id="home" class="hidden">
+ <div class="dashboard-top"><div><div class="eyebrow">SEU ESPAÇO INCLUA</div><div class="dashboard-greeting">Olá! 👋</div><p>Um lugar para explorar possibilidades, no seu ritmo.</p></div><button class="profile-orb" onclick="show('settings')" aria-label="Abrir configurações">⚙</button></div>
+ <div class="home-hero card">
+  <div class="hero-copy"><span class="hero-kicker">TECNOLOGIA QUE APROXIMA</span><h1>Aprender, comunicar e participar pode ser leve.</h1><p>Escolha por onde quer começar. Cada pessoa tem seu próprio jeito de descobrir o mundo.</p><button class="btn hero-cta" onclick="openModule('jogos')">Explorar atividades <span>→</span></button></div>
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 260 220" role="img"><defs><linearGradient id="orbA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd36d"/><stop offset="1" stop-color="#ff9f70"/></linearGradient><linearGradient id="orbB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ee2c5"/><stop offset="1" stop-color="#43b9b0"/></linearGradient></defs><circle cx="137" cy="103" r="88" fill="#ffffff" opacity=".10"/><circle cx="137" cy="103" r="68" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2" stroke-dasharray="5 8"/><path d="M67 117c22-35 49-35 70 0s48 35 70 0" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M67 117c22 35 49 35 70 0s48-35 70 0" fill="none" stroke="#ffdb7c" stroke-width="13" stroke-linecap="round"/><circle cx="70" cy="52" r="23" fill="url(#orbA)"/><circle cx="202" cy="57" r="17" fill="url(#orbB)"/><circle cx="204" cy="163" r="11" fill="#b8a5ff"/><path d="M55 165c9-20 26-30 44-30s35 10 44 30" fill="#fff" opacity=".9"/><circle cx="99" cy="119" r="17" fill="#fff"/><path d="M89 116q10-9 20 0" stroke="#245b8c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="160" cy="117" r="17" fill="#ffe0b4"/><path d="M151 114q9-8 18 0" stroke="#245b8c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M81 176q18-30 38 0M142 176q18-30 38 0" stroke="#fff" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M122 26l5-11 5 11 11 5-11 5-5 11-5-11-11-5z" fill="#ffe18a"/></svg></div>
+ </div>
+ <div class="dashboard-stats"><button class="mini-stat" onclick="openModule('jogos')"><span class="stat-icon stat-purple">✦</span><span><strong id="homeTotalPoints">0</strong><small>pontos conquistados</small></span></button><button class="mini-stat" onclick="openModule('jogos')"><span class="stat-icon stat-orange">🏆</span><span><strong>Ranking</strong><small>veja sua posição</small></span></button><button class="mini-stat" onclick="show('settings')"><span class="stat-icon stat-green">☼</span><span><strong>Seu ritmo</strong><small>ajuste a experiência</small></span></button></div>
+ <div class="section-heading"><div><div class="eyebrow">DESCUBRA</div><h2>O que vamos fazer hoje?</h2></div><span class="section-spark">✦</span></div>
+ <div class="feature-grid">
+  <button class="feature-card feature-games" onclick="openModule('jogos')"><span class="feature-art">🎮</span><span class="feature-tag">DESAFIOS</span><strong>Jogos e descobertas</strong><small>Aprenda brincando e conquiste pontos.</small><span class="feature-arrow">Explorar →</span></button>
+  <button class="feature-card feature-calm" onclick="openModule('autismo')"><span class="feature-art">🫧</span><span class="feature-tag">ACOLHIMENTO</span><strong>Um momento tranquilo</strong><small>Recursos de apoio e comunicação.</small><span class="feature-arrow">Acessar →</span></button>
+  <button class="feature-card feature-voice" onclick="openModule('visual')"><span class="feature-art">🔊</span><span class="feature-tag">LEITURA</span><strong>Ouvir textos</strong><small>Transforme texto em áudio.</small><span class="feature-arrow">Experimentar →</span></button>
+  <button class="feature-card feature-talk" onclick="openModule('auditiva')"><span class="feature-art">💬</span><span class="feature-tag">COMUNICAÇÃO</span><strong>Falar por texto</strong><small>Mostre mensagens e transcreva fala.</small><span class="feature-arrow">Experimentar →</span></button>
+  <button class="feature-card feature-steps" onclick="openModule('intelectual')"><span class="feature-art">🧭</span><span class="feature-tag">ORGANIZAÇÃO</span><strong>Um passo de cada vez</strong><small>Divida tarefas em etapas simples.</small><span class="feature-arrow">Começar →</span></button>
+  <button class="feature-card feature-ai" onclick="openModule('assistente')"><span class="feature-art">✨</span><span class="feature-tag">ASSISTENTE</span><strong>Converse com a IA</strong><small>Explore os recursos por voz.</small><span class="feature-arrow">Conversar →</span></button>
+ </div>
+ <div class="home-footer-card"><span>🌈</span><div><strong>Do seu jeito, no seu tempo.</strong><small>Você pode personalizar os recursos sempre que quiser.</small></div><button onclick="show('settings')" aria-label="Configurações">→</button></div>
+ <div class="card home-needs"><h2>Seu perfil de acessibilidade</h2><p id="selectedNeeds">Ainda não selecionados.</p><button class="text-action" onclick="show('setup')">Editar preferências →</button></div>
+</section>
+
+<section id="autismo" class="hidden">
+ <div class="eyebrow">Módulo de apoio ao autismo</div><h1>Como podemos ajudar agora?</h1>
+ <p>Este espaço foi pensado principalmente para familiares e cuidadores, sem deixar de oferecer ferramentas de comunicação para a própria pessoa autista.</p>
+ <div class="card hero">
+  <div class="eyebrow">Para pais e cuidadores</div><h2>Quando a criança estiver sobrecarregada</h2>
+  <p>O objetivo é acolher, reduzir estímulos e transmitir segurança. Cada criança é única: observe o que costuma ajudar aquela criança.</p>
+  <div class="step"><div class="num">1</div><div><strong>Mantenha a calma e fale pouco.</strong><br>Use frases curtas, voz tranquila e dê tempo para a criança processar.</div></div>
+  <div class="step"><div class="num">2</div><div><strong>Observe o ambiente.</strong><br>Se for possível e seguro, diminua barulho, luz forte e excesso de pessoas.</div></div>
+  <div class="step"><div class="num">3</div><div><strong>Respeite o espaço e a comunicação.</strong><br>Evite exigir contato visual, fala ou toque. Ofereça formas simples de comunicação.</div></div>
+  <div class="step"><div class="num">4</div><div><strong>Ofereça escolhas simples.</strong><br>Por exemplo: “Quer ficar aqui ou ir para um lugar mais tranquilo?”, sem pressionar por resposta.</div></div>
+  <div class="step"><div class="num">5</div><div><strong>Priorize a segurança.</strong><br>Afaste riscos do ambiente quando possível e procure ajuda presencial se houver perigo ou necessidade urgente.</div></div>
+  <div class="notice">Não existe uma técnica única para todas as crianças. Estas são sugestões gerais de acolhimento, não substituem o plano individual orientado pela equipe que acompanha a criança.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Para a pessoa autista</div><h2>Ferramentas de comunicação</h2>
+  <p>Se a pessoa preferir, ela também pode selecionar uma mensagem para expressar o que precisa.</p>
+  <div class="grid">
+  <button class="tile" onclick="support('Preciso de um momento tranquilo. Por favor, fale comigo com calma e me dê um pouco de espaço.')"><span class="emoji">🌿</span><strong>Preciso de pausa</strong><small>Comunicar que precisa de um momento.</small></button>
+  <button class="tile" onclick="support('Prefiro instruções curtas, uma de cada vez.')"><span class="emoji">💬</span><strong>Fale com clareza</strong><small>Pedir frases simples e diretas.</small></button>
+  <button class="tile" onclick="support('O ambiente está muito intenso para mim. Podemos ir para um lugar mais tranquilo?')"><span class="emoji">🔇</span><strong>Ambiente intenso</strong><small>Explicar desconforto sensorial.</small></button>
+  <button class="tile" onclick="support('Quero participar, mas preciso de mais tempo para responder.')"><span class="emoji">⏳</span><strong>Preciso de tempo</strong><small>Pedir tempo para responder.</small></button>
+ </div>
+ <div class="card"><h3>Mensagem selecionada</h3><p id="supportText">Toque em uma opção acima.</p><div class="actions"><button class="btn" onclick="speak(document.getElementById('supportText').textContent)">🔊 Ouvir</button><button class="btn secondary" onclick="copyText(document.getElementById('supportText').textContent)">Copiar</button></div></div>
+ </div>
+ <div class="notice">O INCLUA AI reúne apoio ao cuidador e recursos de comunicação. As necessidades variam de pessoa para pessoa.</div>
+</section>
+
+<section id="visual" class="hidden">
+ <div class="eyebrow">Módulo de leitura</div><h1>Ouvir um texto</h1><p>Digite ou cole o texto abaixo e o celular poderá lê-lo em voz alta.</p>
+ <label for="readText">Texto para leitura</label><textarea id="readText" placeholder="Digite aqui o texto que deseja ouvir..."></textarea>
+ <div class="actions"><button class="btn" onclick="speak(document.getElementById('readText').value)">🔊 Ler em voz alta</button><button class="btn secondary" onclick="speechStop()">Parar</button></div>
+ <div class="notice">A leitura usa a função de voz disponível no navegador/aparelho. Reconhecimento de objetos pela câmera ainda não está incluído nesta versão.</div>
+</section>
+
+<section id="auditiva" class="hidden">
+ <div class="eyebrow">Módulo de comunicação</div><h1>Comunicação por texto</h1><p>Digite uma mensagem para mostrar a outra pessoa. Também é possível testar a transcrição de fala, se o navegador for compatível.</p>
+ <label for="messageText">Sua mensagem</label><textarea id="messageText" placeholder="Escreva sua mensagem aqui..."></textarea>
+ <div class="actions"><button class="btn" onclick="showMessage()">Mostrar mensagem</button><button class="btn secondary" onclick="copyText(document.getElementById('messageText').value)">Copiar</button></div>
+ <div id="messagePreview" class="card hidden"><h2>Mensagem para mostrar</h2><p id="messageOutput" style="font-size:21px;color:#173b68;font-weight:700"></p></div>
+ <div class="card"><h2>Transcrever fala</h2><p class="muted">O navegador pode pedir permissão para usar o microfone. O áudio é processado pelo serviço de reconhecimento do navegador, quando disponível.</p><div class="actions"><button class="btn" id="listenBtn" onclick="startListening()">🎙️ Começar</button><button class="btn secondary" onclick="stopListening()">Parar</button></div><p id="transcript" aria-live="polite">A transcrição aparecerá aqui.</p><div id="speechStatus" class="status"></div></div>
+ <div class="notice">A transcrição pode errar palavras e não substitui um intérprete de Libras. Esta versão não traduz Libras.</div>
+</section>
+
+<section id="intelectual" class="hidden">
+ <div class="eyebrow">Módulo de organização</div><h1>Vamos por partes</h1><p>Escreva uma tarefa. O aplicativo vai organizar o texto em passos curtos para ajudar no planejamento.</p>
+ <label for="taskText">Qual tarefa você quer organizar?</label><input id="taskText" placeholder="Ex.: preparar a mochila para amanhã">
+ <div class="actions"><button class="btn full" onclick="makeSteps()">Criar passo a passo</button></div>
+ <div id="stepsResult" class="card hidden" aria-live="polite"></div>
+ <div class="notice">As etapas são sugestões gerais. Ajuste-as ao que funciona para você e peça apoio de alguém de confiança quando precisar.</div>
+</section>
+
+<section id="jogos" class="hidden">
+ <div class="game-lobby-head"><div><div class="eyebrow">MISSÕES E DESCOBERTAS</div><h1>Hora de jogar!</h1><p>Escolha uma aventura, acumule estrelas e avance no seu ritmo.</p></div><div class="game-lobby-art">🏅</div></div>
+ <div class="game-streak-banner"><div><span>🔥 DESAFIO DA SEQUÊNCIA</span><strong>Até 5× mais pontos</strong><small>10 acertos: 2× · 15: 3× · 30: 5×</small></div><div class="streak-orbit">5×</div></div>
+ <div class="card score-panel"><div class="player-card-head"><div><div class="eyebrow">SEU CARTÃO DE JOGADOR</div><h2>Vamos subir no ranking?</h2></div><div class="player-medal">🏆</div></div><label for="playerNickname">Seu apelido de jogador</label><input id="playerNickname" maxlength="18" placeholder="Ex.: EstrelaAzul" oninput="savePlayerName()"><div class="player-score-big"><span>⭐</span><div><strong id="totalGameScore">0</strong><small>pontos acumulados</small></div></div><div class="muted">Cada acerto vale 5 pontos. Sequências multiplicam os pontos sem tirar nada quando você erra.</div><div class="rank-tabs"><button id="rankDailyBtn" class="rank-tab active" onclick="loadLeaderboard('daily')">📅 Diário</button><button id="rankWeeklyBtn" class="rank-tab" onclick="loadLeaderboard('weekly')">🏆 Semanal</button></div><div class="muted" id="rankingStatus" aria-live="polite">O ranking compartilhado aparece quando o servidor online estiver publicado.</div><div id="leaderboardBox" class="leaderboard" aria-live="polite"><p>Escolha Diário ou Semanal para consultar a classificação.</p></div></div>
+ <div class="section-heading game-select-heading"><div><div class="eyebrow">ESCOLHA SUA AVENTURA</div><h2>Qual jogo combina com você?</h2></div></div>
+ <div id="gameHub" class="grid game-hub-grid">
+  <button class="tile game-hub-card" onclick="openGame('pares')"><span class="emoji">🧩</span><strong>Jogo dos pares</strong><small>Memória com animais, frutas e objetos.</small><small id="level-pares" class="status">Fase 1 liberada</small></button>
+  <button class="tile game-hub-card" onclick="openGame('animais')"><span class="emoji">🐾</span><strong>Conhecendo os animais</strong><small>Perguntas fáceis sobre os animais.</small><small id="level-animais" class="status">Fase 1 liberada</small></button>
+  <button class="tile game-hub-card" onclick="openGame('matematica')"><span class="emoji">🔢</span><strong>Matemática divertida</strong><small>Contagem, adição e subtração.</small><small id="level-matematica" class="status">Fase 1 liberada</small></button>
+  <button class="tile game-hub-card" onclick="openGame('sequencias')"><span class="emoji">🌈</span><strong>Complete o padrão</strong><small>Sequências de cores, formas e figuras.</small><small id="level-sequencias" class="status">Fase 1 liberada</small></button>
+  <button class="tile game-hub-card" onclick="openGame('objetos')"><span class="emoji">🏠</span><strong>Para que serve?</strong><small>Descubra objetos e seus usos.</small><small id="level-objetos" class="status">Fase 1 liberada</small></button>
+ </div>
+ <div id="gamePlay" class="card hidden">
+  <div class="game-topline"><button class="btn outline" onclick="closeGame()">← Jogos</button><span class="eyebrow" id="gameCategory">Jogo</span></div><h2 id="gameTitle">Fase 1</h2>
+  <p id="gameInstructions">Leia ou ouça a instrução.</p>
+  <div class="game-topline"><div class="game-stat"><span>⭐ Nesta fase</span><strong id="stageScore">0</strong></div><div class="game-stat"><span>🔥 Sequência</span><strong id="gameStreak">0</strong></div><div class="game-stat"><span>⚡ Multiplicador</span><strong id="gameMultiplier">1×</strong></div></div>
+  <div class="game-meter"><span id="gameMeterFill"></span></div><div class="game-arena"><div class="muted" id="gameProgress">Fase 1 • Pergunta 1</div><h2 class="game-prompt" id="gamePrompt">Vamos começar?</h2><div id="gameVisual" class="game-visual"></div><div id="gameChoices" class="grid"></div><div id="gameFeedback" class="game-feedback-box" aria-live="polite">Escolha uma opção. Você tem tempo para pensar.</div></div>
+  <div class="actions"><button class="btn secondary" onclick="speak(document.getElementById('gamePrompt').textContent)">🔊 Ouvir pergunta</button><button class="btn outline" onclick="speak(document.getElementById('gameInstructions').textContent)">Ouvir instruções</button></div>
+  <div id="gameNextWrap" class="actions hidden"><button class="btn full" onclick="advanceGame()">Continuar →</button></div>
+ </div>
+ <div class="notice">As atividades são para diversão e aprendizagem inicial. Não são testes, diagnóstico ou terapia. A dificuldade deve ser ajustada às habilidades e preferências de cada pessoa.</div>
+</section>
+
+<section id="assistente" class="hidden ai-screen">
+ <div class="ai-screen-top">
+  <div class="ai-screen-brand"><div class="ai-avatar">✦</div><div><strong>INCLUA AI</strong><small><span class="ai-online-dot"></span> Assistente inteligente</small></div></div>
+  <button class="ai-new-chat" onclick="clearAIChat()" aria-label="Nova conversa" title="Nova conversa">＋</button>
+ </div>
+ <div class="ai-chat-intro" id="aiIntro">
+  <div class="ai-intro-orb">✦</div>
+  <div class="eyebrow">TECNOLOGIA QUE APROXIMA</div>
+  <h1>Como posso ajudar?</h1>
+  <p>Converse comigo sobre ideias, estudos, tecnologia, escrita, organização e acessibilidade.</p>
+  <div class="ai-prompt-grid">
+   <button class="ai-prompt" onclick="setAIPrompt('Explique um assunto difícil de um jeito simples.')"><span>📚</span><strong>Aprender algo</strong><small>Explicações claras e passo a passo</small></button>
+   <button class="ai-prompt" onclick="setAIPrompt('Ajude-me a organizar uma tarefa em etapas simples.')"><span>🧩</span><strong>Organizar ideias</strong><small>Transforme planos em etapas</small></button>
+   <button class="ai-prompt" onclick="setAIPrompt('Ajude-me a escrever uma mensagem clara e natural.')"><span>✍️</span><strong>Escrever melhor</strong><small>Textos, mensagens e revisão</small></button>
+   <button class="ai-prompt" onclick="setAIPrompt('Quais recursos de acessibilidade podem ajudar nesta situação?')"><span>♿</span><strong>Acessibilidade</strong><small>Ideias para mais autonomia</small></button>
+  </div>
+ </div>
+ <div class="ai-chat-workspace" aria-label="Conversa com a inteligência artificial">
+  <div id="aiMessages" class="ai-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="ai-chat-compose">
+   <div class="ai-composer-shell">
+    <textarea id="aiInput" rows="1" maxlength="6000" placeholder="Pergunte alguma coisa…" aria-label="Escreva sua mensagem" oninput="resizeAIInput(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIMessage()}"></textarea>
+    <div class="ai-composer-tools">
+     <button class="ai-icon-btn" id="aiMicInput" onclick="startAIListening()" aria-label="Ditado por voz" title="Falar">🎤</button>
+     <button class="ai-send-btn" id="aiSend" onclick="sendAIMessage()" aria-label="Enviar mensagem" title="Enviar">↑</button>
+    </div>
+   </div>
+   <div class="ai-compose-foot"><span id="aiChatStatus" aria-live="polite">A IA pode cometer erros. Evite compartilhar informações pessoais.</span><button onclick="readLastAIReply()" class="ai-read-btn">🔊 Ouvir última resposta</button></div>
+  </div>
+ </div>
+ <div class="ai-voice-launch"><div><strong>Prefere conversar falando?</strong><small>Conversa por voz natural, com resposta em áudio.</small></div><button class="btn" id="assistantMic" onclick="connectOpenAIRealtime()">🎙️ Conversar por voz</button></div>
+ <div id="aiVoicePanel" class="ai-voice-panel hidden">
+  <div class="ai-voice-panel-head"><div class="ai-avatar">♫</div><div><strong>Conversa por voz</strong><small>Voz gerada por IA • microfone ativo somente enquanto conectado</small></div></div>
+  <div class="ai-voice-pulse" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p id="assistantStatus" aria-live="polite">Pronta para conectar.</p>
+  <div class="ai-voice-transcript"><small>VOCÊ DISSE</small><p id="assistantHeard">A transcrição aparecerá aqui.</p><small>RESPOSTA DA IA</small><p id="assistantReply">A resposta aparecerá aqui.</p></div>
+  <audio id="realtimeAudio" autoplay playsinline></audio>
+  <button class="btn secondary full" onclick="stopAssistant()">Encerrar conversa por voz</button>
+ </div>
+ <p class="ai-disclaimer">A IA do INCLUA AI é um assistente digital. Para assuntos importantes, confira informações e procure apoio humano qualificado quando necessário.</p>
+</section>
+
+<section id="settings" class="hidden">
+ <div class="settings-cover"><div class="eyebrow">PERSONALIZE SUA EXPERIÊNCIA</div><h1>Configurações</h1><p>O INCLUA AI se adapta ao seu jeito de usar.</p><div class="settings-cover-art">⚙️<span>✦</span></div></div>
+ <div class="settings-nav"><a href="#voiceSettings">🔊 <span>Voz</span></a><a href="#accessSettings">♿ <span>Acessibilidade</span></a><a href="#visualSettings">🎨 <span>Visual</span></a><a href="#privacySettings">🔐 <span>Privacidade</span></a></div>
+ <div class="card settings-card" id="voiceSettings"><div class="settings-card-head"><span class="settings-icon voice-icon">♫</span><div><div class="eyebrow">ÁUDIO E FALA</div><h2>Escolher voz</h2></div></div><p>Selecione uma voz e experimente uma amostra antes de usar. A reprodução neural depende da conexão com o servidor.</p>
+  <div id="voiceChoices" class="voice-grid">
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="marin"><span class="voice-avatar">M</span><span><strong>Marin</strong><small>Natural e acolhedora</small></span></label>
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="cedar"><span class="voice-avatar">C</span><span><strong>Cedar</strong><small>Clara e tranquila</small></span></label>
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="coral"><span class="voice-avatar">C</span><span><strong>Coral</strong><small>Expressiva e amigável</small></span></label>
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="alloy"><span class="voice-avatar">A</span><span><strong>Alloy</strong><small>Neutra e versátil</small></span></label>
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="ash"><span class="voice-avatar">A</span><span><strong>Ash</strong><small>Direta e definida</small></span></label>
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="sage"><span class="voice-avatar">S</span><span><strong>Sage</strong><small>Serena e cuidadosa</small></span></label>
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="verse"><span class="voice-avatar">V</span><span><strong>Verse</strong><small>Dinâmica e expressiva</small></span></label>
+   <label class="voice-option"><input type="radio" name="incluaVoice" value="ballad"><span class="voice-avatar">B</span><span><strong>Ballad</strong><small>Suave e cadenciada</small></span></label>
+  </div>
+  <div class="voice-test-panel"><div><strong>Experimente sua voz</strong><small id="voiceStatus" aria-live="polite">Voz selecionada: Marin. Toque em testar para ouvir.</small></div><div class="actions"><button class="btn secondary" onclick="saveVoiceChoice()">Salvar</button><button class="btn" onclick="testSelectedVoice()">▶ Testar voz</button></div></div>
+ </div>
+ <div class="card settings-card" id="accessSettings"><div class="settings-card-head"><span class="settings-icon access-icon">♿</span><div><div class="eyebrow">RECURSOS</div><h2>Acessibilidade</h2></div></div><p id="settingsNeeds">Nenhuma opção selecionada.</p><button class="btn secondary full" onclick="show('setup')">Personalizar meus recursos →</button></div>
+ <div class="card settings-card" id="visualSettings"><div class="settings-card-head"><span class="settings-icon visual-icon">✦</span><div><div class="eyebrow">APARÊNCIA E CONFORTO</div><h2>Experiência visual</h2></div></div><p>Altere a forma como o aplicativo aparece e se movimenta.</p>
+  <label class="setting-toggle"><span><strong>Reduzir animações</strong><small>Movimentos mais discretos.</small></span><input type="checkbox" id="reduceMotion" onchange="saveDisplaySettings()"><i></i></label>
+  <label class="setting-toggle"><span><strong>Texto ampliado</strong><small>Facilita a leitura das informações.</small></span><input type="checkbox" id="largeText" onchange="saveDisplaySettings()"><i></i></label>
+  <label class="setting-toggle"><span><strong>Alto contraste</strong><small>Reforça a diferença entre texto e fundo.</small></span><input type="checkbox" id="highContrast" onchange="saveDisplaySettings()"><i></i></label>
+  <div class="theme-preview"><span>Prévia da interface</span><div><b>INCLUA</b><small> Tecnologia que aproxima.</small></div><span class="preview-dots"><i></i><i></i><i></i></span></div>
+ </div>
+ <div class="card settings-card" id="privacySettings"><div class="settings-card-head"><span class="settings-icon privacy-icon">⌑</span><div><div class="eyebrow">SEUS DADOS</div><h2>Privacidade e segurança</h2></div></div><p>Preferências e pontuação local ficam neste aparelho. Mensagens enviadas ao chat são processadas pela API de IA; o servidor do INCLUA AI não grava o histórico do chat. O microfone só é acessado quando você inicia uma função de áudio. Use um apelido no ranking e evite dados pessoais.</p><button class="btn outline full" onclick="resetApp()">Apagar preferências e reiniciar</button></div>
+ <div class="about-app"><div class="about-mark">∞</div><div><strong>INCLUA AI</strong><small>Versão 2.1 • Tecnologia que aproxima.</small></div><span>♡</span></div>
+</section>
+</main>
+<nav class="bottom hidden" id="nav">
+ <button id="navHome" class="active" onclick="goHome()"><b>⌂</b><span>Início</span></button>
+ <button id="navGames" onclick="openModule('jogos')"><b>✦</b><span>Jogos</span></button>
+ <button id="navProfile" onclick="show('setup')"><b>♿</b><span>Perfil</span></button>
+ <button id="navSettings" onclick="show('settings')"><b>⚙</b><span>Ajustes</span></button>
+</nav>
+</div>
+<script src="./config.js"></script>
+<script>
+const sections=['welcome','setup','home','autismo','visual','auditiva','intelectual','jogos','assistente','settings'];
+let recognition=null;
+function show(id){
+ sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+ const navIndex={home:'navHome',jogos:'navGames',setup:'navProfile',settings:'navSettings'};
+ const active=document.getElementById(navIndex[id]);if(active)active.classList.add('active');
+ if(id==='settings'){initVoiceSettings();applyDisplaySettings()}
+ if(id==='jogos'){updateScoreUI();} 
+ const isWelcome=id==='welcome'||id==='setup';
+ document.getElementById('nav').classList.toggle('hidden',isWelcome);
+ document.getElementById('headerBack').classList.toggle('hidden',!['autismo','visual','auditiva','intelectual','jogos','assistente','settings'].includes(id));
+ window.scrollTo(0,0);
+}
+function goHome(){show('home')}
+function saveNeeds(){
+ const selected=[...document.querySelectorAll('.need:checked')].map(x=>x.value);
+ localStorage.setItem('incluaNeeds',JSON.stringify(selected));
+ updateNeeds();show('home');
+}
+function updateNeeds(){
+ let needs=[];try{needs=JSON.parse(localStorage.getItem('incluaNeeds')||'[]')}catch(e){}
+ const names={autismo:'Autismo',visual:'Deficiência visual',auditiva:'Deficiência auditiva',intelectual:'Deficiência intelectual'};
+ const value=needs.length?needs.map(n=>names[n]).join(' • '):'Nenhuma opção selecionada.';
+ document.getElementById('selectedNeeds').textContent=value;
+ document.getElementById('settingsNeeds').textContent=value;
+ document.querySelectorAll('.need').forEach(c=>c.checked=needs.includes(c.value));
+}
+function openModule(id){show(id)}
+function support(text){document.getElementById('supportText').textContent=text}
+let speechAudio=null;
+function selectedVoice(){return localStorage.getItem('incluaVoice')||'marin'}
+function saveVoiceChoice(){const chosen=document.querySelector('input[name="incluaVoice"]:checked');if(!chosen)return;localStorage.setItem('incluaVoice',chosen.value);document.getElementById('voiceStatus').textContent='Voz salva: '+chosen.value+'. Use “Testar voz” para ouvir uma amostra.'}
+function testSelectedVoice(){saveVoiceChoice();const status=document.getElementById('voiceStatus');if(status)status.textContent='Gerando amostra da voz '+selectedVoice()+'…';speak('Olá! Esta é uma amostra da voz selecionada no INCLUA AI. Tecnologia que aproxima.');}
+function initVoiceSettings(){const v=selectedVoice();const el=document.querySelector('input[name="incluaVoice"][value="'+v+'"]');if(el)el.checked=true;const status=document.getElementById('voiceStatus');if(status)status.textContent='Voz selecionada: '+v+'. A troca é aplicada na próxima conversa.'}
+async function speak(text){
+ if(!text||!text.trim()){alert('Digite ou selecione um texto primeiro.');return}
+ try{const apiBase=(window.INCLUA_API_BASE||'').replace(/\/$/,'');const response=await fetch(apiBase+'/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,4000),voice:selectedVoice()})});
+  if(!response.ok){let msg='A voz neural precisa que o servidor seguro esteja configurado.';try{const d=await response.json();if(d.error)msg=d.error}catch(e){};const status=document.getElementById('voiceStatus');if(status)status.textContent=msg;else alert(msg);return}
+  const blob=await response.blob();if(speechAudio){speechAudio.pause();URL.revokeObjectURL(speechAudio.src)}speechAudio=new Audio(URL.createObjectURL(blob));await speechAudio.play();
+ }catch(e){const status=document.getElementById('voiceStatus');if(status)status.textContent='Não foi possível conectar à voz neural. Verifique o servidor e a internet.';else alert('A voz neural ainda não está conectada ao servidor.')}
+}
+function speechStop(){if(speechAudio){speechAudio.pause();speechAudio.currentTime=0}} 
+function saveDisplaySettings(){const opts={reduceMotion:document.getElementById('reduceMotion').checked,largeText:document.getElementById('largeText').checked,highContrast:document.getElementById('highContrast').checked};localStorage.setItem('incluaDisplay',JSON.stringify(opts));applyDisplaySettings();}
+function applyDisplaySettings(){let o={};try{o=JSON.parse(localStorage.getItem('incluaDisplay')||'{}')}catch(e){};for(const k of ['reduceMotion','largeText','highContrast']){const el=document.getElementById(k);if(el)el.checked=!!o[k]}document.body.classList.toggle('reduce-motion',!!o.reduceMotion);document.body.classList.toggle('large-text',!!o.largeText);document.body.classList.toggle('high-contrast',!!o.highContrast)}
+function copyText(text){
+ if(!text||!text.trim()){alert('Não há texto para copiar.');return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('Texto copiado.')).catch(()=>fallbackCopy(text))}
+ else fallbackCopy(text)
+}
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');alert('Texto copiado.')}catch(e){alert('Não foi possível copiar automaticamente.')}t.remove()}
+function showMessage(){const t=document.getElementById('messageText').value.trim();if(!t){alert('Escreva uma mensagem primeiro.');return}document.getElementById('messageOutput').textContent=t;document.getElementById('messagePreview').classList.remove('hidden')}
+function startListening(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){document.getElementById('speechStatus').textContent='Este navegador não oferece transcrição de fala. Tente o Chrome atualizado.';return}
+ recognition=new SR();recognition.lang='pt-BR';recognition.continuous=true;recognition.interimResults=true;
+ recognition.onresult=e=>{let out='';for(let i=e.resultIndex;i<e.results.length;i++)out+=e.results[i][0].transcript+(e.results[i].isFinal?' ':'');document.getElementById('transcript').textContent=out};
+ recognition.onerror=e=>document.getElementById('speechStatus').textContent='Não foi possível transcrever: '+e.error;
+ recognition.onend=()=>document.getElementById('speechStatus').textContent='Transcrição encerrada.';
+ try{recognition.start();document.getElementById('speechStatus').textContent='Ouvindo…'}catch(e){document.getElementById('speechStatus').textContent='A transcrição já está ativa.'}
+}
+function stopListening(){if(recognition){try{recognition.stop()}catch(e){}}}
+function makeSteps(){
+ const task=document.getElementById('taskText').value.trim();if(!task){alert('Escreva uma tarefa primeiro.');return}
+ const steps=['Separe o que você vai precisar.','Prepare um lugar tranquilo para começar.','Faça a primeira parte com calma.','Confira o que já conseguiu fazer.','Se faltar algo, continue por uma etapa de cada vez.'];
+ const box=document.getElementById('stepsResult');box.innerHTML='<h2>'+escapeHtml(task)+'</h2>'+steps.map((s,i)=>'<div class="step"><div class="num">'+(i+1)+'</div><div>'+s+'</div></div>').join('')+'<p class="muted">Sugestão inicial: adapte os passos à sua tarefa.</p>';box.classList.remove('hidden')
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetApp(){if(confirm('Apagar as preferências salvas e voltar ao início?')){localStorage.removeItem('incluaNeeds');updateNeeds();show('welcome')}}
+
+
+const gameNames={pares:'Jogo dos pares',animais:'Conhecendo os animais',matematica:'Matemática divertida',sequencias:'Complete o padrão',objetos:'Para que serve?'};
+const gameData={
+animais:[
+ [{q:'Qual animal faz “miau”?',v:'🐱',a:['🐱 Gato','🐶 Cachorro','🐮 Vaca'],c:0},{q:'Qual animal tem uma tromba?',v:'🐘',a:['🦒 Girafa','🐘 Elefante','🐰 Coelho'],c:1},{q:'Qual animal vive na água?',v:'🐟',a:['🐟 Peixe','🐔 Galinha','🐴 Cavalo'],c:0}],
+ [{q:'Qual animal dá leite?',v:'🐄',a:['🐄 Vaca','🦁 Leão','🐸 Sapo'],c:0},{q:'Qual animal pula e tem bolsa para o filhote?',v:'🦘',a:['🐢 Tartaruga','🦘 Canguru','🐧 Pinguim'],c:1},{q:'Qual animal é conhecido por ser muito lento?',v:'🐢',a:['🐆 Onça','🐢 Tartaruga','🐎 Cavalo'],c:1}],
+ [{q:'Qual destes animais tem listras pretas e brancas?',v:'🦓',a:['🦓 Zebra','🦒 Girafa','🐻 Urso'],c:0},{q:'Qual animal produz mel?',v:'🐝',a:['🦋 Borboleta','🐝 Abelha','🐜 Formiga'],c:1},{q:'Qual animal é uma ave que não voa e vive em regiões frias?',v:'🐧',a:['🦅 Águia','🐧 Pinguim','🦜 Papagaio'],c:1}],
+ [{q:'Qual animal é chamado de “rei da selva” em histórias?',v:'🦁',a:['🦁 Leão','🐼 Panda','🦌 Veado'],c:0},{q:'Qual animal tem pescoço bem comprido?',v:'🦒',a:['🦒 Girafa','🦛 Hipopótamo','🐷 Porco'],c:0},{q:'Qual destes é um animal doméstico?',v:'🐕',a:['🐕 Cachorro','🐊 Crocodilo','🦈 Tubarão'],c:0}],
+ [{q:'Qual animal tem casco e pode viver na água e na terra?',v:'🐢',a:['🐢 Tartaruga','🦅 Águia','🐈 Gato'],c:0},{q:'Qual animal é famoso por mudar de cor?',v:'🦎',a:['🦎 Camaleão','🐑 Ovelha','🐓 Galo'],c:0},{q:'Qual animal tem oito braços?',v:'🐙',a:['🦀 Caranguejo','🐙 Polvo','🐬 Golfinho'],c:1}],
+ [{q:'Qual destes animais é um mamífero marinho?',v:'🐬',a:['🐬 Golfinho','🐠 Peixe-palhaço','🦀 Caranguejo'],c:0},{q:'Qual animal é conhecido por construir represas?',v:'🦫',a:['🦫 Castor','🦉 Coruja','🦔 Ouriço'],c:0},{q:'Qual animal carrega a casa nas costas?',v:'🐌',a:['🐌 Caracol','🐇 Lebre','🐿️ Esquilo'],c:0}],
+ [{q:'Qual destes animais é um anfíbio?',v:'🐸',a:['🐸 Sapo','🐍 Cobra','🦜 Arara'],c:0},{q:'Qual animal tem uma corcova?',v:'🐪',a:['🐪 Camelo','🦌 Cervo','🐺 Lobo'],c:0},{q:'Qual animal usa ecolocalização e pode voar à noite?',v:'🦇',a:['🦇 Morcego','🦃 Peru','🐝 Abelha'],c:0}],
+ [{q:'Qual destes é um felino selvagem?',v:'🐆',a:['🐆 Leopardo','🐄 Vaca','🐑 Ovelha'],c:0},{q:'Qual animal passa por uma transformação de lagarta para adulto?',v:'🦋',a:['🦋 Borboleta','🐟 Sardinha','🐕 Cachorro'],c:0},{q:'Qual destes animais é conhecido por viver em grupo chamado matilha?',v:'🐺',a:['🐺 Lobo','🐨 Coala','🦏 Rinoceronte'],c:0}]
+],
+matematica:[
+ [{q:'Quanto é 1 + 1?',v:'🍎 + 🍎',a:['1','2','3'],c:1},{q:'Você tem 2 bolas e ganha mais 1. Quantas tem?',v:'⚽ ⚽ + ⚽',a:['2','3','4'],c:1},{q:'Quanto é 3 - 1?',v:'⭐⭐⭐',a:['1','2','3'],c:1}],
+ [{q:'Quanto é 2 + 2?',v:'🍓🍓 + 🍓🍓',a:['3','4','5'],c:1},{q:'Quanto é 5 - 2?',v:'🍌🍌🍌🍌🍌',a:['2','3','4'],c:1},{q:'Qual número vem depois do 6?',v:'5 • 6 • ?',a:['5','7','8'],c:1}],
+ [{q:'Quanto é 3 + 2?',v:'🌟🌟🌟 + 🌟🌟',a:['4','5','6'],c:1},{q:'Quanto é 6 - 3?',v:'🍊🍊🍊🍊🍊🍊',a:['2','3','4'],c:1},{q:'Qual é maior?',v:'',a:['4','7','2'],c:1}],
+ [{q:'Quanto é 4 + 3?',v:'',a:['6','7','8'],c:1},{q:'Quanto é 8 - 4?',v:'',a:['3','4','5'],c:1},{q:'Complete: 2, 4, 6, ...',v:'',a:['7','8','9'],c:1}],
+ [{q:'Quanto é 5 + 4?',v:'',a:['8','9','10'],c:1},{q:'Quanto é 10 - 3?',v:'',a:['6','7','8'],c:1},{q:'Ana tem 4 maçãs e ganha 3. Quantas tem?',v:'🍎',a:['6','7','8'],c:1}],
+ [{q:'Quanto é 6 + 5?',v:'',a:['10','11','12'],c:1},{q:'Quanto é 12 - 5?',v:'',a:['6','7','8'],c:1},{q:'O dobro de 4 é...',v:'',a:['6','8','10'],c:1}],
+ [{q:'Quanto é 8 + 7?',v:'',a:['14','15','16'],c:1},{q:'Quanto é 15 - 6?',v:'',a:['8','9','10'],c:1},{q:'Três grupos com 2 lápis têm quantos lápis?',v:'✏️✏️  ✏️✏️  ✏️✏️',a:['5','6','7'],c:1}],
+ [{q:'Quanto é 9 + 8?',v:'',a:['16','17','18'],c:1},{q:'Quanto é 20 - 7?',v:'',a:['12','13','14'],c:1},{q:'Se 2 brinquedos custam 3 moedas cada, quantas moedas são?',v:'',a:['5','6','7'],c:1}]
+],
+sequencias:[
+ [{q:'O que vem depois?',v:'🔴 🔵 🔴 🔵',a:['🔴 Vermelho','🟢 Verde','⭐ Estrela'],c:0},{q:'Complete o padrão',v:'⭐ ⭐ 🌙 ⭐ ⭐',a:['🌙 Lua','☀️ Sol','⭐ Estrela'],c:0},{q:'Qual figura falta?',v:'🍎 🍌 🍎 🍌',a:['🍎 Maçã','🍇 Uva','🍌 Banana'],c:0}],
+ [{q:'O que vem depois?',v:'🐶 🐱 🐶 🐱',a:['🐶 Cachorro','🐰 Coelho','🐱 Gato'],c:0},{q:'Complete',v:'🟡 🟡 🔵 🟡 🟡',a:['🔵 Azul','🔴 Vermelho','🟡 Amarelo'],c:0},{q:'Qual vem depois?',v:'🔺 🔻 🔺 🔻',a:['🔺 Triângulo para cima','⚪ Círculo','🔻 Triângulo para baixo'],c:0}],
+ [{q:'Complete a sequência',v:'1 • 2 • 1 • 2 • ?',a:['1','3','4'],c:0},{q:'O que vem depois?',v:'🌞 🌙 🌞 🌙',a:['🌞 Sol','⭐ Estrela','🌙 Lua'],c:0},{q:'Complete',v:'🟥 🟥 🟦 🟥 🟥',a:['🟦 Azul','🟩 Verde','🟥 Vermelho'],c:0}],
+ [{q:'Qual número vem depois?',v:'2 • 4 • 6 • ?',a:['7','8','9'],c:1},{q:'Complete',v:'🐟 🐟 🐠 🐟 🐟',a:['🐠 Peixe colorido','🐢 Tartaruga','🐟 Peixe'],c:0},{q:'Qual vem depois?',v:'A • B • A • B • ?',a:['A','C','D'],c:0}],
+ [{q:'Complete a sequência',v:'3 • 6 • 9 • ?',a:['10','12','13'],c:1},{q:'Qual figura vem depois?',v:'🔵 🔴 🟡 🔵 🔴 ?',a:['🟡 Amarelo','🔵 Azul','🟢 Verde'],c:0},{q:'Complete',v:'🌱 🌿 🌳 🌱 🌿',a:['🌳 Árvore','🌱 Broto','🌸 Flor'],c:0}],
+ [{q:'Qual número vem depois?',v:'5 • 10 • 15 • ?',a:['18','20','25'],c:1},{q:'Complete o padrão',v:'⬜ ◼️ ◼️ ⬜ ◼️ ◼️',a:['⬜ Branco','🔺 Triângulo','◼️ Preto'],c:0},{q:'O que vem depois?',v:'🍎 🍎 🍐 🍎 🍎',a:['🍐 Pera','🍌 Banana','🍎 Maçã'],c:0}],
+ [{q:'Complete',v:'10 • 8 • 6 • ?',a:['5','4','3'],c:1},{q:'Qual é o próximo grupo?',v:'🔴 🔴 🔵 🔴 🔴',a:['🔵 Azul','🟡 Amarelo','🔴 Vermelho'],c:0},{q:'Complete',v:'🦋 🐝 🐝 🦋 🐝 🐝',a:['🦋 Borboleta','🐞 Joaninha','🐝 Abelha'],c:0}],
+ [{q:'Qual número vem depois?',v:'2 • 4 • 8 • 16 • ?',a:['18','24','32'],c:2},{q:'Complete o padrão',v:'🌙 ⭐ ⭐ 🌙 ⭐ ⭐',a:['🌙 Lua','☀️ Sol','⭐ Estrela'],c:0},{q:'Qual vem depois?',v:'🔺 🔵 🟦 🔺 🔵',a:['🟦 Quadrado','🔺 Triângulo','🔵 Círculo'],c:0}]
+],
+objetos:[
+ [{q:'Para que usamos um copo?',v:'🥛',a:['Beber água','Pentear o cabelo','Dormir'],c:0},{q:'Qual objeto usamos para escovar os dentes?',v:'🪥',a:['🪥 Escova de dentes','🍴 Garfo','🧦 Meia'],c:0},{q:'O que usamos para abrir uma porta?',v:'🚪',a:['Chave','Colher','Lápis'],c:0}],
+ [{q:'Qual objeto usamos quando chove?',v:'☔',a:['Guarda-chuva','Óculos de sol','Prato'],c:0},{q:'Com o que podemos escrever no papel?',v:'✏️',a:['Lápis','Sapato','Panela'],c:0},{q:'Qual objeto ajuda a cortar papel?',v:'✂️',a:['Tesoura','Travesseiro','Copo'],c:0}],
+ [{q:'Onde guardamos alimentos para ficarem frios?',v:'🧊',a:['Geladeira','Armário de roupas','Sofá'],c:0},{q:'O que usamos para pentear o cabelo?',v:'💇',a:['Pente','Colher','Chinelo'],c:0},{q:'Qual objeto usamos para ver as horas?',v:'🕒',a:['Relógio','Escova','Bola'],c:0}],
+ [{q:'Qual objeto usamos para iluminar um quarto?',v:'💡',a:['Lâmpada','Prato','Meia'],c:0},{q:'Onde sentamos para fazer uma refeição?',v:'🪑',a:['Cadeira','Chuveiro','Geladeira'],c:0},{q:'O que usamos para secar o corpo após o banho?',v:'🧼',a:['Toalha','Livro','Garfo'],c:0}],
+ [{q:'Qual objeto usamos para ouvir música?',v:'🎧',a:['Fone de ouvido','Panela','Régua'],c:0},{q:'O que usamos para medir o comprimento?',v:'📏',a:['Régua','Colher','Escova'],c:0},{q:'Qual objeto ajuda a proteger os pés?',v:'👟',a:['Sapato','Boné','Luvas'],c:0}],
+ [{q:'Qual aparelho usamos para fazer ligações?',v:'📱',a:['Celular','Liquidificador','Ventilador'],c:0},{q:'O que usamos para lavar roupas?',v:'🧺',a:['Máquina de lavar','Televisão','Microfone'],c:0},{q:'Qual objeto usamos para varrer o chão?',v:'🧹',a:['Vassoura','Travesseiro','Caderno'],c:0}],
+ [{q:'Qual objeto ajuda a manter a comida quente?',v:'🍲',a:['Panela','Chinelo','Lápis'],c:0},{q:'O que usamos para proteger a cabeça do sol?',v:'🧢',a:['Boné ou chapéu','Meia','Colher'],c:0},{q:'Qual objeto usamos para chamar alguém à porta?',v:'🔔',a:['Campainha','Relógio de pulso','Pente'],c:0}],
+ [{q:'Qual aparelho usamos para tirar fotos?',v:'📷',a:['Câmera','Torradeira','Rádio'],c:0},{q:'O que usamos para conectar aparelhos à energia?',v:'🔌',a:['Plugue e tomada','Escova','Copo'],c:0},{q:'Qual objeto usamos para consultar um mapa em papel?',v:'🗺️',a:['Mapa','Panela','Toalha'],c:0}]
+]
+};
+const pairPools=[
+ [['🐶','Cachorro'],['🐱','Gato'],['🐰','Coelho'],['🐻','Urso']],
+ [['🐘','Elefante'],['🦁','Leão'],['🐸','Sapo'],['🦊','Raposa'],['🐼','Panda']],
+ [['🦒','Girafa'],['🦓','Zebra'],['🐧','Pinguim'],['🐵','Macaco'],['🐮','Vaca'],['🐷','Porco']],
+ [['🐢','Tartaruga'],['🐬','Golfinho'],['🦋','Borboleta'],['🐝','Abelha'],['🐙','Polvo'],['🦀','Caranguejo']],
+ [['🍎','Maçã'],['🍌','Banana'],['🍇','Uva'],['🍓','Morango'],['🍉','Melancia'],['🍍','Abacaxi'],['🥕','Cenoura']],
+ [['🚗','Carro'],['🚲','Bicicleta'],['🚌','Ônibus'],['🚂','Trem'],['✈️','Avião'],['🚁','Helicóptero'],['🚤','Barco'],['🚀','Foguete']],
+ [['⚽','Bola'],['📚','Livros'],['✏️','Lápis'],['🎒','Mochila'],['🧸','Ursinho'],['🪁','Pipa'],['🎨','Tintas'],['🎸','Violão'],['🧩','Quebra-cabeça']],
+ [['🍽️','Prato'],['🥄','Colher'],['🪥','Escova'],['🧦','Meia'],['🧢','Boné'],['🔑','Chave'],['📱','Celular'],['🕒','Relógio'],['💡','Lâmpada'],['🎧','Fone']]
+];
+let currentGame='',currentStage=0,currentQuestion=0,gameCorrect=0,gameLocked=false,pairMatchedCount=0,pairFirstCard=null,pairDeck=[];
+let stagePoints=0,totalSessionPoints=0,gameStreak=0,questionMisses=0,questionOptions=[];
+function getProgress(){try{return JSON.parse(localStorage.getItem('incluaGameProgress')||'{}')}catch(e){return {}}}
+function setProgress(id,stage){let p=getProgress();p[id]=Math.max(p[id]||0,stage);localStorage.setItem('incluaGameProgress',JSON.stringify(p));updateGameProgress()}
+function getScores(){try{return JSON.parse(localStorage.getItem('incluaScores')||'{"total":0,"games":{}}')}catch(e){return {total:0,games:{}}}}
+function streakMultiplier(streak){return streak>=30?5:streak>=15?3:streak>=10?2:1}
+function updateScoreUI(){const x=getScores();const homePoints=document.getElementById('homeTotalPoints');if(homePoints)homePoints.textContent=(x.total||0).toLocaleString('pt-BR');const el=document.getElementById('totalGameScore');if(el)el.textContent=(x.total||0).toLocaleString('pt-BR');const st=document.getElementById('stageScore');if(st)st.textContent=stagePoints;const streak=document.getElementById('gameStreak');if(streak)streak.textContent=gameStreak;const mult=document.getElementById('gameMultiplier');if(mult)mult.textContent=streakMultiplier(gameStreak)+'×'}
+function addPoints(n){const x=getScores();x.total=(x.total||0)+n;x.games=x.games||{};x.games[currentGame]=(x.games[currentGame]||0)+n;localStorage.setItem('incluaScores',JSON.stringify(x));stagePoints+=n;totalSessionPoints+=n;updateScoreUI()}
+async function sendRankPoints(points){const nickname=getPlayerName();if(!nickname)return;try{const base=(window.INCLUA_API_BASE||'').replace(/\/$/,'');const r=await fetch(base+'/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname,playerId:getPlayerId(),points})});if(!r.ok)throw new Error('offline');const status=document.getElementById('rankingStatus');if(status)status.textContent='Pontuação enviada ao ranking compartilhado.';}catch(e){const status=document.getElementById('rankingStatus');if(status)status.textContent='Pontos salvos neste aparelho. Ranking online aguardando conexão.'}}
+function awardCorrectAnswer(){gameStreak++;const multiplier=streakMultiplier(gameStreak);const earned=5*multiplier;addPoints(earned);sendRankPoints(earned);return {earned,multiplier}}
+function updateGameProgress(){const p=getProgress();Object.keys(gameNames).forEach(k=>{const el=document.getElementById('level-'+k);if(el)el.textContent='Fase '+((p[k]||0)+1)+' liberada';});updateScoreUI()}
+function savePlayerName(){const el=document.getElementById('playerNickname');if(el)localStorage.setItem('incluaPlayerName',el.value.trim().slice(0,18))}
+function getPlayerId(){let id=localStorage.getItem('incluaPlayerId');if(!id){id=(globalThis.crypto?.randomUUID?.()||('player_'+Math.random().toString(36).slice(2)+Date.now().toString(36)));localStorage.setItem('incluaPlayerId',id)}return id}
+function getPlayerName(){return (localStorage.getItem('incluaPlayerName')||'').trim().slice(0,18)}
+function openGame(id){currentGame=id;document.getElementById('gameHub').classList.add('hidden');document.getElementById('gamePlay').classList.remove('hidden');const p=getProgress();currentStage=Math.max(0,p[id]||0);stagePoints=0;gameStreak=0;currentQuestion=0;gameCorrect=0;startStage()}
+function closeGame(){document.getElementById('gamePlay').classList.add('hidden');document.getElementById('gameHub').classList.remove('hidden');updateGameProgress()}
+function startStage(){gameLocked=false;gameCorrect=0;currentQuestion=0;stagePoints=0;document.getElementById('gameCategory').textContent=gameNames[currentGame];document.getElementById('gameTitle').textContent='Fase '+(currentStage+1);document.getElementById('gameInstructions').textContent='Observe com calma. As opções mudam de posição a cada rodada. Errar não tira pontos; você pode tentar novamente.';document.getElementById('gameNextWrap').classList.add('hidden');document.getElementById('gameMeterFill').style.width='0%';updateScoreUI();if(currentGame==='pares'){renderPairsStage();return}renderQuestion()}
+
+const animalBank=[
+ ['🐱','Gato','Qual animal costuma fazer “miau”?',['🐱 Gato','🐶 Cachorro','🐮 Vaca'],0],
+ ['🐘','Elefante','Qual animal tem uma tromba?',['🦒 Girafa','🐘 Elefante','🐰 Coelho'],1],
+ ['🐟','Peixe','Qual animal vive na água e respira pelas brânquias?',['🐟 Peixe','🐔 Galinha','🐴 Cavalo'],0],
+ ['🐝','Abelha','Qual inseto ajuda na polinização das flores?',['🦋 Borboleta','🐝 Abelha','🐜 Formiga'],1],
+ ['🦒','Girafa','Qual animal tem pescoço muito comprido?',['🦒 Girafa','🦛 Hipopótamo','🐷 Porco'],0],
+ ['🐢','Tartaruga','Qual animal tem casco?',['🐆 Onça','🐢 Tartaruga','🐎 Cavalo'],1],
+ ['🐙','Polvo','Qual animal marinho tem oito braços?',['🦀 Caranguejo','🐙 Polvo','🐬 Golfinho'],1],
+ ['🦘','Canguru','Qual animal é conhecido por carregar o filhote numa bolsa?',['🐢 Tartaruga','🦘 Canguru','🐧 Pinguim'],1],
+ ['🦓','Zebra','Qual animal tem listras pretas e brancas?',['🦓 Zebra','🦒 Girafa','🐻 Urso'],0],
+ ['🐧','Pinguim','Qual ave não voa e vive em regiões frias?',['🦅 Águia','🐧 Pinguim','🦜 Papagaio'],1],
+ ['🦋','Borboleta','Qual animal passa pela fase de lagarta?',['🦋 Borboleta','🐟 Sardinha','🐕 Cachorro'],0],
+ ['🐬','Golfinho','Qual destes é um mamífero que vive no mar?',['🐬 Golfinho','🐠 Peixe-palhaço','🦀 Caranguejo'],0]
+];
+const objectBank=[
+ ['🥛','Copo','Para que usamos um copo?',['Beber água','Pentear o cabelo','Dormir'],0],
+ ['🪥','Escova de dentes','O que usamos para escovar os dentes?',['Escova de dentes','Garfo','Meia'],0],
+ ['☔','Guarda-chuva','Qual objeto usamos quando chove?',['Guarda-chuva','Óculos de sol','Prato'],0],
+ ['✏️','Lápis','Com o que podemos escrever no papel?',['Lápis','Sapato','Panela'],0],
+ ['🧊','Geladeira','Onde guardamos alimentos para mantê-los frios?',['Geladeira','Sofá','Tapete'],0],
+ ['🕒','Relógio','Qual objeto usamos para ver as horas?',['Relógio','Escova','Bola'],0],
+ ['🧹','Vassoura','Qual objeto usamos para varrer o chão?',['Vassoura','Travesseiro','Caderno'],0],
+ ['📷','Câmera','Qual aparelho usamos para tirar fotos?',['Câmera','Torradeira','Rádio'],0],
+ ['📏','Régua','Qual objeto ajuda a medir comprimentos?',['Régua','Colher','Escova'],0],
+ ['🔑','Chave','O que pode ajudar a abrir uma fechadura?',['Chave','Lápis','Copo'],0],
+ ['🧢','Boné','O que pode proteger a cabeça do sol?',['Boné','Meia','Colher'],0],
+ ['🎧','Fone de ouvido','Qual objeto usamos para ouvir áudio sem alto-falante?',['Fone de ouvido','Panela','Régua'],0]
+];
+function generatedStage(id,level){
+ const scale=Math.max(1,level+1), bank=id==='animais'?animalBank:objectBank;
+ if(id==='animais'||id==='objetos'){
+  const chosen=[];for(let i=0;i<3;i++){const b=bank[(level*3+i*4)%bank.length];chosen.push({q:b[2],v:b[0],a:b[3],c:b[4]})}
+  if(level>12){chosen.forEach(q=>{q.q=id==='animais'?'Qual destas opções corresponde à figura? '+q.v:'Qual é a utilidade deste objeto: '+q.v+'?';});}
+  return chosen;
+ }
+ if(id==='matematica'){
+  const max=5+scale*3, qs=[];
+  for(let i=0;i<3;i++){
+   const a=2+((level*7+i*5)%(max)), b=1+((level*3+i*4)%(max));
+   const subtract=(level+i)%2===1, answer=subtract?Math.max(0,a-b):a+b;
+   const wrong1=answer+1,wrong2=Math.max(0,answer-1);
+   const opts=[String(answer),String(wrong1),String(wrong2)];
+   const shift=(level+i)%3;const rotated=opts.slice(shift).concat(opts.slice(0,shift));
+   qs.push({q:subtract?'Quanto é '+a+' - '+b+'?':'Quanto é '+a+' + '+b+'?',v:'🔢',a:rotated,c:rotated.indexOf(String(answer))});
+  }return qs;
+ }
+ if(id==='sequencias'){
+  const qs=[];for(let i=0;i<3;i++){
+   const step=1+((level+i)%Math.min(9,2+Math.floor(level/3))), start=1+((level*2+i*3)%12);
+   const answer=start+step*4, seq=[0,1,2,3].map(n=>start+step*n).join(' • ');
+   const vals=[answer,answer+step,Math.max(0,answer-step)].map(String);
+   qs.push({q:'Qual número vem depois?',v:seq+' • ?',a:vals,c:0});
+  }return qs;
+ }
+ return gameData[id][level%gameData[id].length];
+}
+function renderQuestion(){const list=currentStage<8?gameData[currentGame][currentStage]:generatedStage(currentGame,currentStage);const q=list[currentQuestion];questionMisses=0;document.getElementById('gameProgress').textContent='Fase '+(currentStage+1)+' • Desafio '+(currentQuestion+1)+' de '+list.length;document.getElementById('gameMeterFill').style.width=((currentQuestion/list.length)*100)+'%';document.getElementById('gamePrompt').textContent=q.q;
+ // Não exibe a figura-resposta nos jogos de animais e objetos; mantém pistas visuais úteis nas sequências e contagens.
+ document.getElementById('gameVisual').textContent=(currentGame==='animais'||currentGame==='objetos')?'🔎':(q.v||'');document.getElementById('gameFeedback').textContent='Escolha a opção que faz mais sentido.';document.getElementById('gameFeedback').className='';
+ const c=document.getElementById('gameChoices');c.innerHTML='';questionOptions=q.a.map((a,i)=>({label:a,original:i}));for(let i=questionOptions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[questionOptions[i],questionOptions[j]]=[questionOptions[j],questionOptions[i]]}questionOptions.forEach((opt,i)=>{const b=document.createElement('button');b.className='tile game-choice';b.innerHTML='<span class=\"choice-mark\">'+['A','B','C','D'][i]+'</span><span>'+escapeHtml(String(opt.label))+'</span>';b.onclick=()=>answerQuestion(opt.original,q.c,b);c.appendChild(b)});updateScoreUI()}
+function answerQuestion(choice,correct,button){if(gameLocked)return;const feedback=document.getElementById('gameFeedback');if(choice===correct){gameLocked=true;gameCorrect++;const award=awardCorrectAnswer();button.classList.add('correct-pulse');feedback.textContent='✨ Excelente! +'+award.earned+' pontos ('+award.multiplier+'×). Sequência: '+gameStreak+'.';feedback.className='game-feedback-good';document.getElementById('gameMeterFill').style.width=(((currentQuestion+1)/((currentStage<8?gameData[currentGame][currentStage]:generatedStage(currentGame,currentStage)).length))*100)+'%';speak('Muito bem! Você ganhou '+award.earned+' pontos.');setTimeout(()=>{gameLocked=false;const list=currentStage<8?gameData[currentGame][currentStage]:generatedStage(currentGame,currentStage);if(currentQuestion<list.length-1){currentQuestion++;renderQuestion()}else finishQuestionStage()},700)}else{questionMisses++;gameStreak=0;updateScoreUI();feedback.textContent=questionMisses===1?'Quase! Não tem problema. Pense mais um pouquinho e tente outra opção.':'Tudo bem! Vamos olhar por outro caminho. Você pode tentar novamente.';feedback.className='game-feedback-help';button.classList.add('wrong-soft');button.disabled=true;speak('Tudo bem. Pense com calma e tente outra opção.');if(questionMisses>=2){const hint=document.createElement('p');hint.className='muted';hint.textContent='Dica: leia a pergunta novamente e observe as alternativas.';feedback.appendChild(hint)}if([...document.getElementById('gameChoices').children].every(b=>b.disabled)){[...document.getElementById('gameChoices').children].forEach(b=>{b.disabled=false;b.classList.remove('wrong-soft')})}}}
+async function finishQuestionStage(){const total=(currentStage<8?gameData[currentGame][currentStage]:generatedStage(currentGame,currentStage)).length;setProgress(currentGame,currentStage+1);document.getElementById('gamePrompt').textContent='Fase concluída!';document.getElementById('gameVisual').textContent='🏆';document.getElementById('gameChoices').innerHTML='';document.getElementById('gameFeedback').textContent='Você completou '+total+' desafios e ganhou '+stagePoints+' pontos nesta fase. A próxima fase está liberada!';document.getElementById('gameNextWrap').classList.remove('hidden');const next=document.querySelector('#gameNextWrap button');next.textContent='Próxima fase →';next.onclick=advanceGame;await submitOnlineScore();speak('Parabéns! Fase concluída. Você ganhou '+stagePoints+' pontos.')}
+function advanceGame(){if((getProgress()[currentGame]||0)>currentStage)currentStage++;startStage()}
+function renderPairsStage(){const pool=pairPools[currentStage % pairPools.length];const pairCount=Math.min(12,2+Math.floor(currentStage/1.5));const expanded=[...pool,...pairPools.flat()];const chosen=[];for(let n=0;n<pairCount;n++){const candidate=expanded[(currentStage*3+n*5)%expanded.length];if(!chosen.some(x=>x[1]===candidate[1]))chosen.push(candidate);else {const alt=expanded.find(x=>!chosen.some(y=>y[1]===x[1]));if(alt)chosen.push(alt)}}pairDeck=[...chosen,...chosen].map((x,i)=>({emoji:x[0],name:x[1],id:i}));for(let i=pairDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pairDeck[i],pairDeck[j]]=[pairDeck[j],pairDeck[i]]}pairMatchedCount=0;pairFirstCard=null;document.getElementById('gameProgress').textContent='Fase '+(currentStage+1)+' • '+chosen.length+' pares';document.getElementById('gamePrompt').textContent='Encontre os pares iguais';document.getElementById('gameVisual').textContent='🧠';document.getElementById('gameFeedback').textContent='Toque em duas cartas para revelar as figuras.';const c=document.getElementById('gameChoices');c.innerHTML='';pairDeck.forEach((item,i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML='<span class="emoji">❔</span><strong>Revelar</strong>';b.onclick=()=>flipPairCard(b,item);c.appendChild(b)});document.getElementById('gameNextWrap').classList.add('hidden')}
+function flipPairCard(btn,item){if(gameLocked||btn.dataset.done==='1'||btn===pairFirstCard)return;btn.innerHTML='<span class="emoji">'+item.emoji+'</span><strong>'+item.name+'</strong>';if(!pairFirstCard){pairFirstCard=btn;pairFirstCard.dataset.name=item.name;return}if(pairFirstCard.dataset.name===item.name){pairFirstCard.dataset.done='1';btn.dataset.done='1';pairFirstCard=null;pairMatchedCount++;const award=awardCorrectAnswer();const pairPts=award.earned;document.getElementById('gameFeedback').textContent='🎉 Par encontrado! +'+pairPts+' pontos ('+award.multiplier+'×)';if(pairMatchedCount===pairDeck.length/2){setProgress('pares',currentStage+1);document.getElementById('gamePrompt').textContent='Fase concluída!';document.getElementById('gameVisual').textContent='🏆';document.getElementById('gameFeedback').textContent='Você encontrou todos os pares e ganhou '+stagePoints+' pontos! A próxima fase está liberada.';document.getElementById('gameNextWrap').classList.remove('hidden');const next=document.querySelector('#gameNextWrap button');next.textContent='Próxima fase →';next.onclick=advanceGame;submitOnlineScore();speak('Parabéns! Você encontrou todos os pares e ganhou pontos.')}}else{gameLocked=true;const first=pairFirstCard;pairFirstCard=null;gameStreak=0;updateScoreUI();document.getElementById('gameFeedback').textContent='Essas figuras são diferentes. Sem perder pontos: tente outra combinação.';setTimeout(()=>{[first,btn].forEach(b=>{if(b.dataset.done!=='1')b.innerHTML='<span class="emoji">❔</span><strong>Revelar</strong>'});gameLocked=false},950)}}
+
+async function submitOnlineScore(){const nickname=getPlayerName();const status=document.getElementById('rankingStatus');if(!nickname){if(status)status.textContent='Escolha um apelido para participar do ranking.';return}await loadLeaderboard(activeRankingPeriod)}
+let activeRankingPeriod='daily';
+async function loadLeaderboard(period='daily'){activeRankingPeriod=period;document.getElementById('rankDailyBtn')?.classList.toggle('active',period==='daily');document.getElementById('rankWeeklyBtn')?.classList.toggle('active',period==='weekly');const box=document.getElementById('leaderboardBox');const status=document.getElementById('rankingStatus');box.classList.remove('hidden');box.innerHTML='<p>Atualizando classificação…</p>';try{const base=(window.INCLUA_API_BASE||'').replace(/\/$/,'');const r=await fetch(base+'/leaderboard?period='+period,{cache:'no-store'});if(!r.ok)throw new Error('offline');const data=await r.json();box.innerHTML='<h3>'+(period==='daily'?'🏅 Ranking de hoje':'🏆 Ranking da semana')+'</h3>';if(!data.entries?.length){box.innerHTML+='<p>Ninguém pontuou neste período ainda. Que tal começar?</p>';return}data.entries.forEach((entry,i)=>{const row=document.createElement('div');row.className='rank-row';const pos=document.createElement('span');pos.className='rank-position';pos.textContent=i===0?'👑':String(i+1);const name=document.createElement('span');name.className='rank-name';name.textContent=entry.nickname;const points=document.createElement('strong');points.className='rank-points';points.textContent=(entry.score||0).toLocaleString('pt-BR')+' pts';row.append(pos,name,points);box.appendChild(row)});if(status)status.textContent='Classificação compartilhada • '+(period==='daily'?'atualiza diariamente':'semana atual')}catch(e){box.innerHTML='<p>O ranking compartilhado precisa que o servidor esteja publicado e conectado. Sua pontuação continua salva neste aparelho.</p>';if(status)status.textContent='Ranking online ainda não conectado.'}}
+function initGameProfile(){if(localStorage.getItem('incluaScoringVersion')!=='2'){localStorage.setItem('incluaScores',JSON.stringify({total:0,games:{}}));localStorage.setItem('incluaScoringVersion','2')}const input=document.getElementById('playerNickname');if(input)input.value=getPlayerName();updateScoreUI();}
+
+// Chat generativo via OpenAI Responses API. O histórico fica apenas nesta sessão do app.
+let aiConversation=[];
+let aiLastReply='';
+let aiRecognition=null;
+function addAIMessage(role,text,extra=''){
+ const box=document.getElementById('aiMessages');const row=document.createElement('div');row.className='ai-row '+role;
+ if(role==='assistant'){const avatar=document.createElement('div');avatar.className='ai-row-avatar';avatar.textContent='✦';row.appendChild(avatar)}
+ const el=document.createElement('div');el.className='ai-message '+role+(extra?' '+extra:'');el.textContent=text;row.appendChild(el);box.appendChild(row);box.scrollTop=box.scrollHeight;return el;
+}
+function resizeAIInput(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,130)+'px'}
+function setAIPrompt(text){const input=document.getElementById('aiInput');input.value=text;resizeAIInput(input);input.focus();sendAIMessage()}
+function setAIIntroVisibility(){const intro=document.getElementById('aiIntro');if(intro)intro.classList.toggle('hidden',aiConversation.length>0)}
+async function sendAIMessage(){
+ const input=document.getElementById('aiInput');const btn=document.getElementById('aiSend');const status=document.getElementById('aiChatStatus');const message=input.value.trim();
+ if(!message)return;
+ if(message.length>6000){status.textContent='Sua mensagem está muito longa. Divida em partes menores.';return}
+ if(aiConversation.length>=24)aiConversation=aiConversation.slice(-22);
+ aiConversation.push({role:'user',content:message});addAIMessage('user',message);setAIIntroVisibility();input.value='';input.style.height='auto';btn.disabled=true;status.textContent='A IA está preparando uma resposta…';
+ const pending=addAIMessage('assistant','', 'pending');
+ try{
+  const base=(window.INCLUA_API_BASE||'').replace(/\/$/,'');
+  const response=await fetch(base+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:aiConversation})});
+  if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||'Não foi possível obter uma resposta. Confira a conexão do servidor.')}
+  if(!response.body)throw new Error('O navegador não conseguiu receber a resposta da IA.');
+  const reader=response.body.getReader();const decoder=new TextDecoder();let buffer='';let answer='';const sources=[];
+  while(true){const part=await reader.read();if(part.done)break;buffer+=decoder.decode(part.value,{stream:true});const blocks=buffer.split('\n\n');buffer=blocks.pop()||'';
+   for(const block of blocks){const line=block.split('\n').find(x=>x.startsWith('data:'));if(!line)continue;const raw=line.slice(5).trim();if(!raw||raw==='[DONE]')continue;let event;try{event=JSON.parse(raw)}catch{continue}
+    if(event.type==='response.output_text.delta'&&typeof event.delta==='string'){answer+=event.delta;pending.textContent=answer;document.getElementById('aiMessages').scrollTop=document.getElementById('aiMessages').scrollHeight}
+    if(event.type==='response.output_text.annotation.added'){const a=event.annotation||{};if(a.type==='url_citation'&&typeof a.url==='string'&&/^https?:\/\//i.test(a.url)&&!sources.some(x=>x.url===a.url))sources.push({url:a.url,title:a.title||a.url})}
+    if(event.type==='error'||event.type==='response.failed')throw new Error(event.error?.message||event.response?.error?.message||'A IA não conseguiu concluir a resposta.');
+   }
+  }
+  if(!answer.trim())throw new Error('A IA não retornou texto nesta tentativa. Tente novamente.');
+  pending.classList.remove('pending');if(sources.length){const sourceBox=document.createElement('div');sourceBox.className='ai-sources';const label=document.createElement('small');label.textContent='FONTES CONSULTADAS';sourceBox.appendChild(label);for(const source of sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title;sourceBox.appendChild(link)}pending.appendChild(sourceBox)}aiConversation.push({role:'assistant',content:answer});aiLastReply=answer;status.textContent=sources.length?'Resposta concluída com fontes.':'Resposta concluída.';
+ }catch(err){pending.textContent=err.message||'Falha ao conectar com a IA.';pending.classList.remove('pending');pending.classList.add('error');aiConversation.pop();status.textContent='Verifique a conexão com o servidor.'}
+ finally{btn.disabled=false;input.focus()}
+}
+function clearAIChat(){aiConversation=[];aiLastReply='';const box=document.getElementById('aiMessages');box.innerHTML='';setAIIntroVisibility();document.getElementById('aiChatStatus').textContent='Nova conversa iniciada. O histórico anterior foi apagado desta sessão.'}
+function readLastAIReply(){if(!aiLastReply){document.getElementById('aiChatStatus').textContent='Ainda não há resposta para ouvir.';return} speak(aiLastReply)}
+function startAIListening(){
+ const status=document.getElementById('aiChatStatus');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){status.textContent='O reconhecimento de fala não está disponível neste navegador. Você ainda pode digitar ou usar a conversa por voz abaixo.';return}
+ if(aiRecognition){aiRecognition.stop();aiRecognition=null}
+ aiRecognition=new SR();aiRecognition.lang='pt-BR';aiRecognition.interimResults=false;aiRecognition.maxAlternatives=1;
+ aiRecognition.onstart=()=>status.textContent='Pode falar. Estou ouvindo para transcrever sua mensagem.';
+ aiRecognition.onresult=e=>{document.getElementById('aiInput').value=e.results[0][0].transcript;status.textContent='Fala transcrita. Revise e toque em Enviar mensagem.'};
+ aiRecognition.onerror=()=>status.textContent='Não foi possível reconhecer a fala. Verifique a permissão do microfone.';
+ aiRecognition.onend=()=>{aiRecognition=null};
+ try{aiRecognition.start()}catch(e){status.textContent='Não foi possível iniciar o microfone.'}
+}
+
+let realtimePeer=null,realtimeChannel=null,realtimeStream=null;
+async function connectOpenAIRealtime(){
+ const status=document.getElementById('assistantStatus');
+ const btn=document.getElementById('assistantMic');
+ if(realtimePeer){status.textContent='A conversa já está conectada.';return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='Este ambiente não permite acessar o microfone. Use o app instalado com permissão ou abra em HTTPS.';return}
+ btn.disabled=true;status.textContent='Solicitando permissão do microfone…';
+ try{
+  const apiBase=(window.INCLUA_API_BASE||'').replace(/\/$/,'');
+  const tokenResponse=await fetch(apiBase+'/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:selectedVoice()})});
+  if(!tokenResponse.ok){const detail=await tokenResponse.text();throw new Error(tokenResponse.status===404?'Servidor de voz não configurado. Publique o backend e configure o endereço em www/config.js.':('Servidor de voz: '+detail.slice(0,180)))}
+  const tokenData=await tokenResponse.json();const ephemeralKey=tokenData.value||tokenData.client_secret?.value;
+  if(!ephemeralKey)throw new Error('O servidor não retornou uma credencial temporária válida.');
+  realtimeStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  realtimePeer=new RTCPeerConnection();
+  const audio=document.getElementById('realtimeAudio');
+  realtimePeer.ontrack=e=>{audio.srcObject=e.streams[0];audio.play().catch(()=>{})};
+  realtimeStream.getTracks().forEach(track=>realtimePeer.addTrack(track,realtimeStream));
+  realtimeChannel=realtimePeer.createDataChannel('oai-events');
+  realtimeChannel.onmessage=e=>{try{const ev=JSON.parse(e.data);if(ev.type==='conversation.item.input_audio_transcription.completed'){document.getElementById('assistantHeard').textContent=ev.transcript||'Fala recebida.'}if(ev.type==='response.output_audio_transcript.done'){document.getElementById('assistantReply').textContent=ev.transcript||'Resposta falada.'}if(ev.type==='error'){status.textContent='A sessão informou um erro. Tente novamente.'}}catch(_){}};
+  const offer=await realtimePeer.createOffer();await realtimePeer.setLocalDescription(offer);
+  const answer=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',body:offer.sdp,headers:{Authorization:'Bearer '+ephemeralKey,'Content-Type':'application/sdp'}});
+  if(!answer.ok)throw new Error('Não foi possível iniciar a sessão de voz ('+answer.status+'). Confira a configuração do servidor.');
+  await realtimePeer.setRemoteDescription({type:'answer',sdp:await answer.text()});
+  status.textContent='Conectada. Pode falar — voz '+selectedVoice()+' ativada.';btn.textContent='🎙️ Conversa conectada';document.getElementById('aiVoicePanel').classList.remove('hidden');
+ }catch(err){stopAssistant();status.textContent=err.message||'Não foi possível conectar a assistente por voz.';btn.textContent='🎤 Tentar novamente'}finally{btn.disabled=false}
+}
+function stopAssistant(){if(realtimeChannel){try{realtimeChannel.close()}catch(e){}}if(realtimePeer){try{realtimePeer.close()}catch(e){}}if(realtimeStream)realtimeStream.getTracks().forEach(t=>t.stop());realtimeChannel=null;realtimePeer=null;realtimeStream=null;const audio=document.getElementById('realtimeAudio');if(audio)audio.srcObject=null;const panel=document.getElementById('aiVoicePanel');if(panel)panel.classList.add('hidden');const btn=document.getElementById('assistantMic');if(btn){btn.disabled=false;btn.textContent='🎤 Iniciar conversa por voz'}document.getElementById('assistantStatus').textContent='Conversa encerrada. Microfone desligado.'}
+let audioStream=null,audioRecorder=null,audioChunks=[];
+async function toggleAudioRecording(){
+ const btn=document.getElementById('recordAudioBtn'),status=document.getElementById('assistantStatus'),player=document.getElementById('audioPlayback');
+ if(audioRecorder&&audioRecorder.state==='recording'){audioRecorder.stop();btn.textContent='⏺ Gravar áudio';return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='Este navegador/ambiente não permite acesso ao microfone. Abra o protótipo por uma origem segura (HTTPS) ou teste no app Android instalado com permissão de microfone.';return}
+ try{
+  audioStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  audioRecorder=new MediaRecorder(audioStream,mime?{mimeType:mime}:undefined);audioChunks=[];
+  audioRecorder.ondataavailable=e=>{if(e.data&&e.data.size)audioChunks.push(e.data)};
+  audioRecorder.onstop=()=>{
+   const blob=new Blob(audioChunks,{type:audioRecorder.mimeType||'audio/webm'});player.src=URL.createObjectURL(blob);player.classList.remove('hidden');
+   status.textContent='Áudio gravado neste aparelho. Toque em reproduzir para ouvir.';
+   if(audioStream)audioStream.getTracks().forEach(t=>t.stop());audioStream=null;
+  };
+  audioRecorder.start();btn.textContent='⏹ Parar gravação';status.textContent='Gravando áudio… Toque em parar quando terminar.';
+ }catch(err){
+  let msg='Não foi possível acessar o microfone.';
+  if(err.name==='NotAllowedError'||err.name==='PermissionDeniedError')msg='Permissão do microfone negada. Autorize o microfone nas permissões do navegador/aplicativo e tente novamente.';
+  else if(err.name==='NotFoundError')msg='Nenhum microfone foi encontrado neste aparelho.';
+  else if(err.name==='NotReadableError')msg='O microfone está ocupado por outro aplicativo. Feche o outro app e tente novamente.';
+  status.textContent=msg+' ('+(err.name||'erro')+')';
+  if(audioStream)audioStream.getTracks().forEach(t=>t.stop());audioStream=null;btn.textContent='⏺ Gravar áudio';
+ }
+}
+
+updateNeeds();initVoiceSettings();applyDisplaySettings();setAIIntroVisibility();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+const hasSetup=localStorage.getItem('incluaNeeds')!==null;show(hasSetup?'home':'welcome');initGameProfile();
+</script>
+</body></html>

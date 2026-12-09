@@ -1,0 +1,19 @@
+{
+  "name": "INCLUA AI",
+  "short_name": "INCLUA AI",
+  "description": "Tecnologia que aproxima. Acessibilidade, autonomia e inclusão.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7ff",
+  "theme_color": "#173b68",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "version": "2.2.0"
+}
